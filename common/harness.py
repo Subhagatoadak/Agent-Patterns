@@ -159,7 +159,10 @@ class BenchmarkRunner:
                 num_tool_calls=result.num_tool_calls,
                 num_agents_used=result.num_agents_used,
                 num_agent_messages=result.num_agent_messages,
-                extra=result.extra,
+                # final_answer rides along in `extra` (RunMetrics has no dedicated field)
+                # so scripts/evaluate_results.py can re-grade saved results post-hoc
+                # without re-running the pattern.
+                extra={**result.extra, "final_answer": result.final_answer},
             )
         except Exception as exc:
             return RunMetrics(

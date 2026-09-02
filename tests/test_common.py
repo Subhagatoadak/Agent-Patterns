@@ -7,7 +7,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from common.critique import critique, judge_select
+from common.evaluators import deterministic_eval, llm_judge_eval, pairwise_eval, rubric_eval
+from common.harness import DryRunProvider
 from common.kpis import RunMetrics, aggregate, estimate_cost_usd
+from common.messaging import MessageLog, extract_after_prefix
+from common.providers import UsageTracker
+from common.retrieval import Document, retrieve
 from common.tasks import get_task
 from common.tools import calculator, execute_tool, get_weather
 
@@ -88,3 +94,101 @@ def test_aggregate_success_rate_and_latency():
 
 def test_aggregate_empty_returns_empty_dict():
     assert aggregate([]) == {}
+
+
+# --------------------------------------------------------------------------
+# common/messaging.py
+# --------------------------------------------------------------------------
+
+
+def test_message_log_counts_and_renders():
+    log = MessageLog()
+    assert log.count == 0
+    log.post("Worker-1", "the answer is 4", label="result")
+    log.post("Aggregator", "synthesized answer", label="summary")
+    assert log.count == 2
+    rendered = log.render()
+    assert "[Worker-1] result: the answer is 4" in rendered
+    assert "[Aggregator] summary: synthesized answer" in rendered
+
+
+def test_extract_after_prefix_present_and_absent():
+    assert extract_after_prefix("DRAFT: hello world", "DRAFT:") == "hello world"
+    assert extract_after_prefix("no prefix here", "DRAFT:") == "no prefix here"
+
+
+# --------------------------------------------------------------------------
+# common/retrieval.py
+# --------------------------------------------------------------------------
+
+
+def test_retrieve_ranks_by_keyword_overlap():
+    corpus = [
+        Document(id="a", text="The user's preferred deployment region is eu-west-1."),
+        Document(id="b", text="The user's team name is Nebula."),
+        Document(id="c", text="Unrelated fact about spaghetti."),
+    ]
+    results = retrieve(corpus, "what is the deployment region?", k=2)
+    assert results
+    assert results[0].id == "a"
+    assert all(r.id != "c" for r in results)
+
+
+def test_retrieve_empty_corpus_returns_empty():
+    assert retrieve([], "anything", k=3) == []
+
+
+# --------------------------------------------------------------------------
+# common/critique.py and common/evaluators.py (structural - DryRunProvider,
+# no network calls, just checking these never crash on an unparseable
+# response and degrade to a sane default instead)
+# --------------------------------------------------------------------------
+
+
+def test_critique_structural_with_dry_run_provider():
+    provider = DryRunProvider("test")
+    tracker = UsageTracker()
+    result = critique(provider, "test-model", tracker, task_prompt="2+2?", candidate_answer="4")
+    assert isinstance(result.approved, bool)
+    assert tracker.num_llm_calls == 1
+
+
+def test_judge_select_structural_with_dry_run_provider():
+    provider = DryRunProvider("test")
+    tracker = UsageTracker()
+    verdict = judge_select(provider, "test-model", tracker, task_prompt="2+2?", candidates=["4", "five"])
+    assert 0 <= verdict.winner_index < 2
+    assert tracker.num_llm_calls == 1
+
+
+def test_deterministic_eval_matches_task_scorer():
+    task = get_task("reasoning-01-arithmetic-word-problem")
+    result = deterministic_eval(task, "The total is 195 boxes.")
+    assert result.score == 1.0
+    assert result.method == "deterministic"
+
+
+def test_llm_judge_eval_structural_with_dry_run_provider():
+    provider = DryRunProvider("test")
+    tracker = UsageTracker()
+    result = llm_judge_eval(provider, "test-model", tracker, task_prompt="2+2?", answer="4")
+    assert 0.0 <= result.score <= 1.0
+    assert tracker.num_llm_calls == 1
+
+
+def test_rubric_eval_structural_with_dry_run_provider():
+    provider = DryRunProvider("test")
+    tracker = UsageTracker()
+    result = rubric_eval(
+        provider, "test-model", tracker, task_prompt="2+2?", answer="4", criteria=["Is correct.", "Is concise."]
+    )
+    assert 0.0 <= result.score <= 1.0
+    assert set(result.criteria_results) == {"Is correct.", "Is concise."}
+
+
+def test_pairwise_eval_structural_with_dry_run_provider():
+    provider = DryRunProvider("test")
+    tracker = UsageTracker()
+    result = pairwise_eval(provider, "test-model", tracker, task_prompt="2+2?", answer_a="4", answer_b="five")
+    assert result.winner in {"a", "b", "tie"}
+    assert tracker.num_llm_calls == 1
