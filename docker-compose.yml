@@ -1,0 +1,56 @@
+# Requires .env at the repo root (cp .env.example .env && fill in keys) -
+# both services read provider API keys from it via env_file.
+#
+#   docker compose up --build                        # studio: backend + frontend
+#   docker compose --profile benchmarks run --rm \
+#     benchmarks python scripts/run_all_benchmarks.py --dry-run
+#
+# See studio/README.md and the root README's "Run with Docker" section.
+
+services:
+  studio-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "studio/backend/main.py"]
+    ports:
+      - "8420:8420"
+    env_file:
+      - .env
+    volumes:
+      - ./common:/app/common
+      - ./studio/backend:/app/studio/backend
+    restart: unless-stopped
+
+  studio-frontend:
+    build:
+      context: ./studio/frontend
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_DOCKER=true
+    volumes:
+      - ./studio/frontend:/app
+      - frontend_node_modules:/app/node_modules
+    depends_on:
+      - studio-backend
+    restart: unless-stopped
+
+  # Not started by `docker compose up` - opt in with --profile benchmarks.
+  # Reuses the same image as studio-backend; only the command differs.
+  benchmarks:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    profiles: ["benchmarks"]
+    env_file:
+      - .env
+    volumes:
+      - ./patterns:/app/patterns
+      - ./reports:/app/reports
+    entrypoint: ["python"]
+    command: ["scripts/run_all_benchmarks.py", "--dry-run"]
+
+volumes:
+  frontend_node_modules:

@@ -1,0 +1,22 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.pytest_cache
+.DS_Store
+
+# Never bake secrets into an image layer - docker-compose injects these at
+# runtime via env_file instead (see docker-compose.yml).
+.env
+
+# Frontend toolchain isn't needed in the Python image
+studio/frontend/node_modules
+studio/frontend/dist
+
+# Generated data - never ship stale results/reports inside an image
+patterns/*/results/*.json
+patterns/*/results/dry-run
+patterns/05-agentic-memory/memory_store/*.db
+reports/*.md
+reports/*.csv
