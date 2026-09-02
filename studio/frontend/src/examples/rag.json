@@ -1,0 +1,43 @@
+{
+  "nodes": [
+    {
+      "id": "input-1",
+      "type": "input",
+      "position": { "x": 50, "y": 50 },
+      "fieldData": {
+        "prompt": "Earlier you were told the user's preferred deployment region and their team name. Recall both facts now and state them explicitly."
+      }
+    },
+    {
+      "id": "retriever-1",
+      "type": "retriever",
+      "position": { "x": 350, "y": 50 },
+      "fieldData": {
+        "corpus": "The user's preferred deployment region is eu-west-1.\nThe user's team name is Nebula.\nThe office wifi password is unrelated trivia.",
+        "top_k": 3
+      }
+    },
+    {
+      "id": "agent-1",
+      "type": "agent",
+      "position": { "x": 200, "y": 250 },
+      "fieldData": {
+        "provider": "anthropic",
+        "model": "",
+        "system_prompt": "Answer the task using the retrieved context below if it's relevant. If nothing relevant was retrieved, say so.",
+        "use_tools": false
+      }
+    },
+    {
+      "id": "output-1",
+      "type": "output",
+      "position": { "x": 200, "y": 420 },
+      "fieldData": {}
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "input-1", "target": "agent-1" },
+    { "id": "e2", "source": "retriever-1", "target": "agent-1" },
+    { "id": "e3", "source": "agent-1", "target": "output-1" }
+  ]
+}

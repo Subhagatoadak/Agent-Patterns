@@ -1,0 +1,66 @@
+{
+  "nodes": [
+    {
+      "id": "input-1",
+      "type": "input",
+      "position": { "x": 250, "y": 50 },
+      "fieldData": {
+        "prompt": "A warehouse has 3 shelves. Shelf A has 42 boxes, shelf B has twice as many boxes as shelf A, and shelf C has 15 fewer boxes than shelf B. How many boxes are there in total? Answer with just the final number."
+      }
+    },
+    {
+      "id": "agent-1",
+      "type": "agent",
+      "position": { "x": 20, "y": 220 },
+      "fieldData": {
+        "provider": "anthropic",
+        "model": "",
+        "system_prompt": "You are one of several independent agents each asked to solve the same task on your own.",
+        "use_tools": false
+      }
+    },
+    {
+      "id": "agent-2",
+      "type": "agent",
+      "position": { "x": 260, "y": 220 },
+      "fieldData": {
+        "provider": "anthropic",
+        "model": "",
+        "system_prompt": "You are one of several independent agents each asked to solve the same task on your own.",
+        "use_tools": false
+      }
+    },
+    {
+      "id": "agent-3",
+      "type": "agent",
+      "position": { "x": 500, "y": 220 },
+      "fieldData": {
+        "provider": "anthropic",
+        "model": "",
+        "system_prompt": "You are one of several independent agents each asked to solve the same task on your own.",
+        "use_tools": false
+      }
+    },
+    {
+      "id": "judge-1",
+      "type": "judge",
+      "position": { "x": 260, "y": 400 },
+      "fieldData": { "provider": "anthropic", "model": "" }
+    },
+    {
+      "id": "output-1",
+      "type": "output",
+      "position": { "x": 260, "y": 570 },
+      "fieldData": {}
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "input-1", "target": "agent-1" },
+    { "id": "e2", "source": "input-1", "target": "agent-2" },
+    { "id": "e3", "source": "input-1", "target": "agent-3" },
+    { "id": "e4", "source": "agent-1", "target": "judge-1" },
+    { "id": "e5", "source": "agent-2", "target": "judge-1" },
+    { "id": "e6", "source": "agent-3", "target": "judge-1" },
+    { "id": "e7", "source": "judge-1", "target": "output-1" }
+  ]
+}

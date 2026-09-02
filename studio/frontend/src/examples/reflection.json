@@ -1,0 +1,41 @@
+{
+  "nodes": [
+    {
+      "id": "input-1",
+      "type": "input",
+      "position": { "x": 50, "y": 50 },
+      "fieldData": {
+        "prompt": "Draft a one-paragraph rollout plan for a database migration, then critique your own plan for a rollback strategy and a monitoring strategy, and produce a final revised paragraph that addresses both critiques."
+      }
+    },
+    {
+      "id": "agent-1",
+      "type": "agent",
+      "position": { "x": 50, "y": 220 },
+      "fieldData": {
+        "provider": "anthropic",
+        "model": "",
+        "system_prompt": "You are an agent producing a draft answer to a task, using tools if they help. Your draft will be reviewed by a critic.",
+        "use_tools": false
+      }
+    },
+    {
+      "id": "critic-1",
+      "type": "critic",
+      "position": { "x": 350, "y": 390 },
+      "fieldData": { "provider": "anthropic", "model": "" }
+    },
+    {
+      "id": "output-1",
+      "type": "output",
+      "position": { "x": 50, "y": 560 },
+      "fieldData": {}
+    }
+  ],
+  "edges": [
+    { "id": "e1", "source": "input-1", "target": "agent-1" },
+    { "id": "e2", "source": "agent-1", "target": "critic-1" },
+    { "id": "e3", "source": "agent-1", "target": "output-1" },
+    { "id": "e4", "source": "critic-1", "target": "output-1" }
+  ]
+}
