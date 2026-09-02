@@ -24,10 +24,30 @@ and used purely to sanity-check wiring offline (see
 | [`04-a2a`](patterns/04-a2a) | Two agents over the real [A2A protocol](https://a2a-protocol.org/) | Protocol cost of two independently-deployed agents collaborating |
 | [`05-agentic-memory`](patterns/05-agentic-memory) | Persistent disk-backed memory, write/reset/recall | Recall via retrieval vs. in-context attention |
 | [`06-orchestrator-worker`](patterns/06-orchestrator-worker) | Fixed planner explicitly dispatching to named workers | Cost of a mandatory, predictable hierarchy |
+| [`07-reflection`](patterns/07-reflection) | Actor + critic, iterative draft/critique/revise | Cost/benefit of self-critique in isolation |
+| [`08-router`](patterns/08-router) | Classify-then-dispatch to exactly one specialist | Specialization-by-routing without decomposition |
+| [`09-debate-ensemble`](patterns/09-debate-ensemble) | N independent agents + a judge picks the best | Redundancy/self-consistency vs. one attempt |
+| [`10-rag`](patterns/10-rag) | Automatic retrieve-then-generate from a pre-built corpus | Retrieval vs. agentic memory vs. in-context recall |
 
 Each folder is self-contained: `agent.py` (the pattern's logic),
 `benchmark.py` (CLI entry point), `README.md` (architecture + what to
-expect), and `results/` (where benchmark output lands).
+expect), `notebook.ipynb` (interactive walkthrough - see below), and
+`results/` (where benchmark output lands).
+
+### Notebooks
+
+Every pattern folder has a `notebook.ipynb`: a `PatternDemo` class with
+three cells - a zero-cost structural dry run, an opt-in real provider call,
+and a full-suite run with KPIs aggregated. Dry-run by default, same as
+`benchmark.py --dry-run`; nothing spends a real API call unless you run
+Part 2 with a key set. All 11 are generated from one shared template:
+
+```bash
+jupyter lab   # or: code patterns/00-single-agent-baseline/notebook.ipynb
+
+# after editing scripts/generate_notebooks.py's template, regenerate all 11:
+python scripts/generate_notebooks.py --execute --kernel <your-kernel-name>
+```
 
 ## KPIs
 
@@ -36,6 +56,39 @@ score, latency (mean/p50/p95/stdev), tokens, cost, tool calls, agents
 used, and inter-agent coordination messages - so patterns are comparable
 to each other, not just providers to each other. Full definitions and how
 to read them: [docs/KPIS.md](docs/KPIS.md).
+
+Deterministic scoring is what those KPIs are built on, but it's not the
+only way to judge answer quality: `common/evaluators.py` adds LLM-as-judge,
+rubric-based, and pairwise-comparison evaluation as an optional second pass
+over saved results (`scripts/evaluate_results.py`). See
+[docs/EVALUATION.md](docs/EVALUATION.md) for what each evaluation pattern
+trades off and when to reach for it.
+
+## Visual studio
+
+Prefer composing a graph by hand? [`studio/`](studio) is a drag-and-drop
+canvas (React Flow) backed by a small FastAPI service that executes the
+graph for real against the same `common/` code every pattern uses - Agent,
+Critic, Judge, Retriever, Tool, Memory blocks you wire together and run,
+with live per-node status/output and a Dry-run toggle. See
+[studio/README.md](studio/README.md).
+
+## Run with Docker
+
+```bash
+cp .env.example .env      # fill in provider keys
+docker compose up --build # studio backend (:8420) + frontend (:5173)
+```
+
+`docker-compose.yml` also has a `benchmarks` profile for running any CLI
+command (a pattern's `benchmark.py`, `scripts/run_all_benchmarks.py`,
+`scripts/generate_report.py`, ...) in the same Python image without a
+local venv:
+
+```bash
+docker compose --profile benchmarks run --rm benchmarks \
+    python scripts/run_all_benchmarks.py --dry-run
+```
 
 ## Quickstart
 
@@ -90,20 +143,40 @@ common/            Shared framework every pattern builds on
   harness.py           BenchmarkRunner + DryRunProvider (structural self-test double)
   results.py           Result persistence + comparison-table/report rendering
   cli.py               Shared argparse setup for every benchmark.py
+  messaging.py         MessageLog (num_agent_messages tracking) + prefix-tag parsing
+  critique.py          Shared critic/judge helpers (used by reflection, debate-ensemble)
+  retrieval.py         Dependency-free keyword retriever (used by the RAG pattern)
+  evaluators.py         Evaluation-pattern library: deterministic/llm-judge/rubric/pairwise
 docs/
   KPIS.md              What each KPI means and how to read a comparison
   METHODOLOGY.md        Task suite design, scoring approach, reproducibility notes
+  EVALUATION.md         Evaluation patterns: deterministic vs. LLM-judge vs. rubric vs. pairwise
 patterns/<NN-name>/   One self-contained folder per pattern (see table above)
 scripts/
   run_all_benchmarks.py   Run every pattern's benchmark.py with the same CLI args
   generate_report.py       Aggregate results/*.json into reports/comparison.{md,csv}
+  evaluate_results.py      Re-grade saved results with an evaluation pattern (see docs/EVALUATION.md)
+  new_pattern.py            Scaffold a new patterns/NN-name/ folder from a template
+  generate_notebooks.py     (Re)generate every patterns/NN-name/notebook.ipynb from one template
 tests/                 Unit tests (common/) + a dry-run smoke test per pattern
 reports/               Generated comparison output (gitignored)
+studio/                Drag-and-drop visual builder (React Flow + FastAPI) - see studio/README.md
+Dockerfile              Shared Python image (studio backend + benchmarks) - see docker-compose.yml
+docker-compose.yml       studio-backend + studio-frontend services, plus a `benchmarks` profile
 ```
 
 ## Adding a new pattern
 
-1. `mkdir patterns/NN-your-pattern && cp patterns/00-single-agent-baseline/{benchmark.py,README.md} patterns/NN-your-pattern/`
-2. Write `agent.py` exposing `run_task(task: BenchmarkTask, provider: Provider, model: str) -> PatternResult` (see the contract documented at the top of `common/harness.py`).
-3. Update `benchmark.py`'s `PATTERN_NAME` and import.
+1. `python scripts/new_pattern.py NN your-pattern "one-line description of what it isolates"` -
+   scaffolds `patterns/NN-your-pattern/{agent.py,benchmark.py,README.md,results/}` from a
+   template.
+2. Fill in `agent.py`'s `run_task(task: BenchmarkTask, provider: Provider, model: str) ->
+   PatternResult` (see the contract documented at the top of `common/harness.py`) - reuse
+   `common/messaging.py`, `common/critique.py`, and `common/retrieval.py` where they fit
+   instead of re-implementing message counting, critic/judge prompting, or keyword retrieval.
+3. Fill in the README's TODOs, contrasting the new pattern against its closest neighbors.
 4. `python benchmark.py --dry-run` to validate wiring before spending real API calls.
+5. Add your pattern to the `PATTERNS` list in `scripts/generate_notebooks.py` and run
+   `python scripts/generate_notebooks.py --execute --kernel <your-kernel-name>` to generate its
+   `notebook.ipynb`.
+5. Add a row for it to the pattern table at the top of this README.

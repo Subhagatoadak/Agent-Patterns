@@ -29,5 +29,16 @@ python-dotenv>=1.0.0
 numpy>=1.26.0
 tabulate>=0.9.0
 
+# Visual studio backend (studio/backend) - drag-and-drop graph builder that
+# executes real common/ code; see studio/README.md
+fastapi>=0.110.0
+websockets>=12.0
+
+# Notebooks (patterns/*/notebook.ipynb) - see scripts/generate_notebooks.py
+jupyter>=1.0.0
+ipykernel>=6.29.0
+nbformat>=5.10.0
+nbconvert>=7.16.0
+
 # Dev/test
 pytest>=8.0.0

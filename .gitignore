@@ -7,10 +7,20 @@ venv/
 .pytest_cache/
 .DS_Store
 
+# studio/frontend (Node/Vite)
+studio/frontend/node_modules/
+studio/frontend/dist/
+
 # Real benchmark output (contains run-specific timings/costs) - keep the repo
 # clean of generated data; each pattern folder ships a results/.gitkeep instead.
+# The dry-run/ subfolder needs its own line: `results/*.json` doesn't match
+# the extra path segment in `results/dry-run/*.json` (git doesn't treat a
+# bare `*` as crossing a `/`), and Part 3 of every pattern's notebook.ipynb
+# writes there via BenchmarkRunner(..., dry_run=True) same as `benchmark.py
+# --dry-run` does.
 patterns/*/results/*.json
 patterns/*/results/*.csv
+patterns/*/results/dry-run/
 !patterns/*/results/.gitkeep
 patterns/05-agentic-memory/memory_store/*.db
 !patterns/05-agentic-memory/memory_store/.gitkeep
