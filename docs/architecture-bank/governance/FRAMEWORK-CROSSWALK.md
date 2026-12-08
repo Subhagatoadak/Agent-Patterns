@@ -127,3 +127,8 @@ For India-related processing, examine applicability and commencement of the Digi
 | Change | H | Govern, Map, Measure | Revalidate new attack surfaces | Material-change assessment and remediation |
 
 For every control record: control ID, applicability, owner, design component, verification test and evidence location, status, residual risk, reviewer, date and renewal trigger.
+
+
+## Incident response framework integration
+
+The [incident response library](../incidents/README.md) adds 114 hypothetical incident scenarios, cross-mapped to relevant AI RMF, NIST CSF/SP 800-61r3, TOGAF governance/change, OWASP risk areas, candidate ATLAS adversarial behaviors, and conditional legal/privacy assessment. [Response lifecycle](../incidents/RESPONSE-LIFECYCLE.md) turns those controls into detection, triage, containment, recovery, evidence and postmortem actions. [Official NIST SP 800-61r3](https://csrc.nist.gov/pubs/sp/800/61/r3/final). Reportability and framework applicability require independent assessment.

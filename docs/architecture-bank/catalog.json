@@ -64,7 +64,12 @@
           "app",
           "sql"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/01-synchronous-genai-api.md",
+        "image": "incidents/patterns/01-synchronous-genai-api.svg",
+        "count": 3
+      }
     },
     {
       "id": "02",
@@ -131,7 +136,12 @@
           "app",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/02-streaming-conversational-assistant.md",
+        "image": "incidents/patterns/02-streaming-conversational-assistant.svg",
+        "count": 3
+      }
     },
     {
       "id": "03",
@@ -209,7 +219,12 @@
           "fn",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/03-event-triggered-file-processing.md",
+        "image": "incidents/patterns/03-event-triggered-file-processing.svg",
+        "count": 3
+      }
     },
     {
       "id": "04",
@@ -296,7 +311,12 @@
           "notify",
           "u"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/04-asynchronous-genai-job-queue.md",
+        "image": "incidents/patterns/04-asynchronous-genai-job-queue.svg",
+        "count": 3
+      }
     },
     {
       "id": "05",
@@ -369,7 +389,12 @@
           "app",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/05-streaming-event-enrichment.md",
+        "image": "incidents/patterns/05-streaming-event-enrichment.svg",
+        "count": 3
+      }
     },
     {
       "id": "06",
@@ -443,7 +468,12 @@
           "orch",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/06-scheduled-batch-inference.md",
+        "image": "incidents/patterns/06-scheduled-batch-inference.svg",
+        "count": 3
+      }
     },
     {
       "id": "07",
@@ -516,7 +546,12 @@
           "indexer",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/07-cdc-driven-incremental-indexing.md",
+        "image": "incidents/patterns/07-cdc-driven-incremental-indexing.svg",
+        "count": 3
+      }
     },
     {
       "id": "08",
@@ -592,7 +627,12 @@
           "notify",
           "u"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/08-exact-response-cache.md",
+        "image": "incidents/patterns/08-exact-response-cache.svg",
+        "count": 3
+      }
     },
     {
       "id": "09",
@@ -673,7 +713,12 @@
           "notify",
           "u"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/09-semantic-response-cache.md",
+        "image": "incidents/patterns/09-semantic-response-cache.svg",
+        "count": 3
+      }
     },
     {
       "id": "10",
@@ -736,7 +781,12 @@
           "notify",
           "u"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/10-prompt-prefix-context-caching.md",
+        "image": "incidents/patterns/10-prompt-prefix-context-caching.svg",
+        "count": 3
+      }
     },
     {
       "id": "11",
@@ -822,7 +872,12 @@
           "app",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/11-baseline-vector-rag.md",
+        "image": "incidents/patterns/11-baseline-vector-rag.svg",
+        "count": 3
+      }
     },
     {
       "id": "12",
@@ -908,7 +963,12 @@
           "indexer",
           "hybrid"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/12-hybrid-rag-with-reranking.md",
+        "image": "incidents/patterns/12-hybrid-rag-with-reranking.svg",
+        "count": 3
+      }
     },
     {
       "id": "13",
@@ -999,7 +1059,12 @@
           "indexer",
           "sql"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/13-graphrag-and-knowledge-graph.md",
+        "image": "incidents/patterns/13-graphrag-and-knowledge-graph.svg",
+        "count": 3
+      }
     },
     {
       "id": "14",
@@ -1085,7 +1150,12 @@
           "guard",
           "u"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/14-multimodal-document-rag.md",
+        "image": "incidents/patterns/14-multimodal-document-rag.svg",
+        "count": 3
+      }
     },
     {
       "id": "15",
@@ -1177,7 +1247,12 @@
           "orch",
           "sql"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/15-agentic-retrieval-with-bounded-search.md",
+        "image": "incidents/patterns/15-agentic-retrieval-with-bounded-search.svg",
+        "count": 3
+      }
     },
     {
       "id": "16",
@@ -1264,7 +1339,12 @@
           "federate",
           "audit"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/16-federated-retrieval-and-knowledge-forest.md",
+        "image": "incidents/patterns/16-federated-retrieval-and-knowledge-forest.svg",
+        "count": 3
+      }
     },
     {
       "id": "17",
@@ -1347,7 +1427,12 @@
           "app",
           "audit"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/17-governed-text-to-sql-and-bi.md",
+        "image": "incidents/patterns/17-governed-text-to-sql-and-bi.svg",
+        "count": 3
+      }
     },
     {
       "id": "18",
@@ -1429,7 +1514,12 @@
           "app",
           "audit"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/18-long-term-memory-with-consent.md",
+        "image": "incidents/patterns/18-long-term-memory-with-consent.svg",
+        "count": 3
+      }
     },
     {
       "id": "19",
@@ -1526,7 +1616,12 @@
           "orch",
           "audit"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/19-deterministic-intent-routing-and-workflow-fsm.md",
+        "image": "incidents/patterns/19-deterministic-intent-routing-and-workflow-fsm.svg",
+        "count": 3
+      }
     },
     {
       "id": "20",
@@ -1612,7 +1707,12 @@
           "orch",
           "sql"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/20-hierarchical-orchestrator-worker.md",
+        "image": "incidents/patterns/20-hierarchical-orchestrator-worker.svg",
+        "count": 3
+      }
     },
     {
       "id": "21",
@@ -1694,7 +1794,12 @@
           "notify",
           "u"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/21-durable-approval-and-saga-workflow.md",
+        "image": "incidents/patterns/21-durable-approval-and-saga-workflow.svg",
+        "count": 3
+      }
     },
     {
       "id": "22",
@@ -1776,7 +1881,12 @@
           "app",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/22-mcp-a2a-controlled-integration.md",
+        "image": "incidents/patterns/22-mcp-a2a-controlled-integration.svg",
+        "count": 3
+      }
     },
     {
       "id": "23",
@@ -1853,7 +1963,12 @@
           "app",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/23-reflection-evaluator-and-consensus.md",
+        "image": "incidents/patterns/23-reflection-evaluator-and-consensus.svg",
+        "count": 3
+      }
     },
     {
       "id": "24",
@@ -1940,7 +2055,12 @@
           "app",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/24-enterprise-model-gateway-with-routing-and-circuit-breaking.md",
+        "image": "incidents/patterns/24-enterprise-model-gateway-with-routing-and-circuit-breaking.svg",
+        "count": 3
+      }
     },
     {
       "id": "25",
@@ -2029,7 +2149,12 @@
           "app",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/25-multi-tenant-ai-saas-with-isolation.md",
+        "image": "incidents/patterns/25-multi-tenant-ai-saas-with-isolation.svg",
+        "count": 3
+      }
     },
     {
       "id": "26",
@@ -2113,7 +2238,12 @@
           "app",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/26-private-network-and-zero-trust-ai-landing-zone.md",
+        "image": "incidents/patterns/26-private-network-and-zero-trust-ai-landing-zone.svg",
+        "count": 3
+      }
     },
     {
       "id": "27",
@@ -2186,7 +2316,12 @@
           "gpu",
           "obj"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/27-self-hosted-gpu-inference-on-kubernetes.md",
+        "image": "incidents/patterns/27-self-hosted-gpu-inference-on-kubernetes.svg",
+        "count": 3
+      }
     },
     {
       "id": "28",
@@ -2264,7 +2399,12 @@
           "judge",
           "audit"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/28-llmops-release-and-evaluation-pipeline.md",
+        "image": "incidents/patterns/28-llmops-release-and-evaluation-pipeline.svg",
+        "count": 3
+      }
     },
     {
       "id": "29",
@@ -2345,7 +2485,12 @@
           "region2",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/29-multi-region-availability-and-disaster-recovery.md",
+        "image": "incidents/patterns/29-multi-region-availability-and-disaster-recovery.svg",
+        "count": 3
+      }
     },
     {
       "id": "30",
@@ -2432,7 +2577,12 @@
           "app",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/30-audit-evidence-and-ai-trust-control-plane.md",
+        "image": "incidents/patterns/30-audit-evidence-and-ai-trust-control-plane.svg",
+        "count": 3
+      }
     },
     {
       "id": "31",
@@ -2516,7 +2666,12 @@
           "indexer",
           "dlq"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/31-ai-knowledge-ingestion-and-data-lineage.md",
+        "image": "incidents/patterns/31-ai-knowledge-ingestion-and-data-lineage.svg",
+        "count": 3
+      }
     },
     {
       "id": "32",
@@ -2612,7 +2767,12 @@
           "orch",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/32-high-throughput-compound-ai-system.md",
+        "image": "incidents/patterns/32-high-throughput-compound-ai-system.svg",
+        "count": 3
+      }
     },
     {
       "id": "33",
@@ -2684,7 +2844,12 @@
           "app",
           "audit"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/33-real-time-multimodal-voice-ai.md",
+        "image": "incidents/patterns/33-real-time-multimodal-voice-ai.svg",
+        "count": 3
+      }
     },
     {
       "id": "34",
@@ -2767,7 +2932,12 @@
           "judge",
           "audit"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/34-model-fine-tuning-and-deployment.md",
+        "image": "incidents/patterns/34-model-fine-tuning-and-deployment.svg",
+        "count": 3
+      }
     },
     {
       "id": "35",
@@ -2872,7 +3042,12 @@
           "app",
           "audit"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/35-polyglot-persistence-for-enterprise-ai.md",
+        "image": "incidents/patterns/35-polyglot-persistence-for-enterprise-ai.svg",
+        "count": 3
+      }
     },
     {
       "id": "36",
@@ -2961,7 +3136,12 @@
           "app",
           "obs"
         ]
-      ]
+      ],
+      "incidents": {
+        "document": "incidents/patterns/36-adversarial-ai-security-and-runtime-containment.md",
+        "image": "incidents/patterns/36-adversarial-ai-security-and-runtime-containment.svg",
+        "count": 3
+      }
     }
   ],
   "services": {
@@ -3264,5 +3444,13 @@
         "capstone/indexing-and-revocation.svg"
       ]
     }
-  ]
+  ],
+  "incidentLibrary": {
+    "document": "incidents/README.md",
+    "catalog": "incidents/catalog.json",
+    "scenarios": 114,
+    "patternScenarios": 108,
+    "capstoneScenarios": 6,
+    "diagrams": 37
+  }
 }

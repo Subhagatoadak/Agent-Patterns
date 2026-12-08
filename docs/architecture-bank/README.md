@@ -6,6 +6,8 @@ A standalone, version-controlled learning library inside Agent-Patterns. Existin
 
 ## Start here
 
+- [Detailed incident response knowledge bank](incidents/README.md) — 114 incident scenarios, 37 blast-radius images, cloud-specific diagnostics, mitigation, alternatives and prevention tests.
+
 - [Advanced multi-cloud capstone](capstone/README.md) — enterprise federation, sequence diagrams and indexing/revocation.
 - [Cloud differences and architecture gaps](operations/CLOUD-DIFFERENCES.md)
 - [Learning roadmap](LEARNING-PATH.md) — from architecture foundations to complex enterprise design.

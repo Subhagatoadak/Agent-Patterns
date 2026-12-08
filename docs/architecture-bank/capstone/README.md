@@ -112,3 +112,8 @@ Architecture artifacts: solution context and deployment diagram, data-flow and t
 7. Scale with load, fault injection, quality evaluation and continuous governance, not simply additional agents.
 
 This capstone composes patterns 03, 07–16, 17, 19, 21, 24–32, 35 and 36. Read individual cloud files for service alternatives and component diagrams.
+
+
+## Detailed incident playbook
+
+[Six multi-cloud failure scenarios with fault map, diagnosis, mitigation, recovery and alternatives](../incidents/patterns/multi-cloud-capstone.md).

@@ -1,6 +1,6 @@
 # GenAI architecture incident and blast-radius playbook
 
-[Knowledge bank](../README.md) · [Threat model](../governance/THREAT-MODEL.md)
+[Knowledge bank](../README.md) · [Threat model](../governance/THREAT-MODEL.md) · **[Detailed pattern-specific incident library](../incidents/README.md)** (114 cases; read this for component-specific containment and recovery)
 
 | Incident / symptom | Likely boundary and blast radius | Diagnose | Mitigate / recover |
 |---|---|---|---|

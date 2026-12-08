@@ -65,3 +65,9 @@ Missing logs, sensitive raw content, tampering, incomplete trace linking; least 
 ## Learning exercise
 
 Draw the data plane and control plane separately. For a tenfold workload increase, estimate compute concurrency, token throughput and/or backlog-drain time; identify bottleneck and blast radius. Then choose one alternative above and write the trade-off in an ADR. Use the [capacity worksheet](../../operations/CAPACITY.md).
+
+
+## Dedicated incident runbook
+
+- [Three component-specific incident scenarios, diagnostics, containment, recovery and alternatives](../../incidents/patterns/30-audit-evidence-and-ai-trust-control-plane.md)
+- [Incident location and blast-radius image](../../incidents/patterns/30-audit-evidence-and-ai-trust-control-plane.svg)
