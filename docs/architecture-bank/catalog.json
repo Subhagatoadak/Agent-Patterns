@@ -3253,5 +3253,16 @@
       "ECS/Lambda reducer",
       "Container Apps / Functions reducer"
     ]
-  }
+  },
+  "capstones": [
+    {
+      "id": "enterprise-multicloud",
+      "document": "capstone/README.md",
+      "images": [
+        "capstone/topology.svg",
+        "capstone/request-sequence.svg",
+        "capstone/indexing-and-revocation.svg"
+      ]
+    }
+  ]
 }

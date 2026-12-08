@@ -2,10 +2,12 @@
 
 A standalone, version-controlled learning library inside Agent-Patterns. Existing executable patterns, benchmark harness and Studio are intentionally unchanged. These are original illustrative reference blueprints, not deployed infrastructure, validated service integrations or compliance claims.
 
-**36 pattern families · 108 provider blueprints · 108 downloadable SVG diagrams · 63 primary sources**
+**36 pattern families · 108 provider blueprints · 111 downloadable SVG diagrams (108 pattern diagrams + 3 capstone diagrams) · 63 primary sources**
 
 ## Start here
 
+- [Advanced multi-cloud capstone](capstone/README.md) — enterprise federation, sequence diagrams and indexing/revocation.
+- [Cloud differences and architecture gaps](operations/CLOUD-DIFFERENCES.md)
 - [Learning roadmap](LEARNING-PATH.md) — from architecture foundations to complex enterprise design.
 - [Service crosswalk and database selection](operations/SERVICE-AND-DATA-MATRIX.md)
 - [NFR and capacity engineering](operations/CAPACITY.md)
