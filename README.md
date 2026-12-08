@@ -1,5 +1,9 @@
 # Agent-Patterns
 
+## Multi-cloud architecture knowledge bank
+
+Explore the [architecture knowledge bank](docs/architecture-bank/README.md): 36 GenAI architecture families with GCP, AWS and Azure deployment blueprints, SVG diagrams, trade-offs/gaps, database decisions, NFRs and governance frameworks. The existing executable agent patterns and benchmarks below remain unchanged.
+
 A testbed for benchmarking agentic architecture patterns - single agent,
 agent swarm, agent mesh, MCP, A2A, agentic memory, orchestrator-worker -
 across multiple LLM providers, with a shared KPI framework so the

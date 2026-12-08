@@ -1,0 +1,3257 @@
+{
+  "schemaVersion": 1,
+  "status": "illustrative; not deployed or certified",
+  "lastReviewed": "2026-12-08",
+  "patterns": [
+    {
+      "id": "01",
+      "category": "api",
+      "title": "Synchronous GenAI API",
+      "scenario": "Low-latency summarization or classification with no tool execution.",
+      "path": "patterns/01-synchronous-genai-api",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/01-synchronous-genai-api/gcp.md",
+          "image": "patterns/01-synchronous-genai-api/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/01-synchronous-genai-api/aws.md",
+          "image": "patterns/01-synchronous-genai-api/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/01-synchronous-genai-api/azure.md",
+          "image": "patterns/01-synchronous-genai-api/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "model",
+        "guard",
+        "obs",
+        "sql"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "app",
+          "obs"
+        ],
+        [
+          "app",
+          "sql"
+        ]
+      ]
+    },
+    {
+      "id": "02",
+      "category": "api",
+      "title": "Streaming conversational assistant",
+      "scenario": "Interactive chat where time-to-first-token matters.",
+      "path": "patterns/02-streaming-conversational-assistant",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/02-streaming-conversational-assistant/gcp.md",
+          "image": "patterns/02-streaming-conversational-assistant/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/02-streaming-conversational-assistant/aws.md",
+          "image": "patterns/02-streaming-conversational-assistant/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/02-streaming-conversational-assistant/azure.md",
+          "image": "patterns/02-streaming-conversational-assistant/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "model",
+        "nosql",
+        "guard",
+        "obs"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "app"
+        ],
+        [
+          "app",
+          "u"
+        ],
+        [
+          "app",
+          "nosql"
+        ],
+        [
+          "app",
+          "guard"
+        ],
+        [
+          "app",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "03",
+      "category": "events",
+      "title": "Event-triggered file processing",
+      "scenario": "Summarize or classify an uploaded PDF or image asynchronously.",
+      "path": "patterns/03-event-triggered-file-processing",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/03-event-triggered-file-processing/gcp.md",
+          "image": "patterns/03-event-triggered-file-processing/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/03-event-triggered-file-processing/aws.md",
+          "image": "patterns/03-event-triggered-file-processing/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/03-event-triggered-file-processing/azure.md",
+          "image": "patterns/03-event-triggered-file-processing/azure.svg"
+        }
+      ],
+      "roles": [
+        "obj",
+        "bus",
+        "q",
+        "fn",
+        "extract",
+        "model",
+        "guard",
+        "sql",
+        "dlq",
+        "obs"
+      ],
+      "edges": [
+        [
+          "obj",
+          "bus"
+        ],
+        [
+          "bus",
+          "q"
+        ],
+        [
+          "q",
+          "fn"
+        ],
+        [
+          "fn",
+          "extract"
+        ],
+        [
+          "extract",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "obj"
+        ],
+        [
+          "fn",
+          "sql"
+        ],
+        [
+          "fn",
+          "dlq"
+        ],
+        [
+          "fn",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "04",
+      "category": "events",
+      "title": "Asynchronous GenAI job queue",
+      "scenario": "Accept a request immediately, process later, and expose job status.",
+      "path": "patterns/04-asynchronous-genai-job-queue",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/04-asynchronous-genai-job-queue/gcp.md",
+          "image": "patterns/04-asynchronous-genai-job-queue/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/04-asynchronous-genai-job-queue/aws.md",
+          "image": "patterns/04-asynchronous-genai-job-queue/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/04-asynchronous-genai-job-queue/azure.md",
+          "image": "patterns/04-asynchronous-genai-job-queue/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "sql",
+        "q",
+        "fn",
+        "model",
+        "guard",
+        "obj",
+        "dlq",
+        "notify"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "sql"
+        ],
+        [
+          "app",
+          "q"
+        ],
+        [
+          "q",
+          "fn"
+        ],
+        [
+          "fn",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "sql"
+        ],
+        [
+          "guard",
+          "obj"
+        ],
+        [
+          "fn",
+          "dlq"
+        ],
+        [
+          "fn",
+          "notify"
+        ],
+        [
+          "notify",
+          "u"
+        ]
+      ]
+    },
+    {
+      "id": "05",
+      "category": "events",
+      "title": "Streaming event enrichment",
+      "scenario": "Enrich high-volume operational events with AI labels or anomaly explanations.",
+      "path": "patterns/05-streaming-event-enrichment",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/05-streaming-event-enrichment/gcp.md",
+          "image": "patterns/05-streaming-event-enrichment/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/05-streaming-event-enrichment/aws.md",
+          "image": "patterns/05-streaming-event-enrichment/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/05-streaming-event-enrichment/azure.md",
+          "image": "patterns/05-streaming-event-enrichment/azure.svg"
+        }
+      ],
+      "roles": [
+        "stream",
+        "proc",
+        "q",
+        "app",
+        "model",
+        "guard",
+        "lake",
+        "dlq",
+        "obs"
+      ],
+      "edges": [
+        [
+          "stream",
+          "proc"
+        ],
+        [
+          "proc",
+          "q"
+        ],
+        [
+          "q",
+          "app"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "lake"
+        ],
+        [
+          "proc",
+          "lake"
+        ],
+        [
+          "app",
+          "dlq"
+        ],
+        [
+          "app",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "06",
+      "category": "events",
+      "title": "Scheduled batch inference",
+      "scenario": "Nightly summarization of millions of records without stressing online endpoint quotas.",
+      "path": "patterns/06-scheduled-batch-inference",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/06-scheduled-batch-inference/gcp.md",
+          "image": "patterns/06-scheduled-batch-inference/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/06-scheduled-batch-inference/aws.md",
+          "image": "patterns/06-scheduled-batch-inference/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/06-scheduled-batch-inference/azure.md",
+          "image": "patterns/06-scheduled-batch-inference/azure.svg"
+        }
+      ],
+      "roles": [
+        "timer",
+        "orch",
+        "lake",
+        "q",
+        "indexer",
+        "model",
+        "obj",
+        "sql",
+        "dlq",
+        "obs"
+      ],
+      "edges": [
+        [
+          "timer",
+          "orch"
+        ],
+        [
+          "orch",
+          "lake"
+        ],
+        [
+          "orch",
+          "q"
+        ],
+        [
+          "q",
+          "indexer"
+        ],
+        [
+          "indexer",
+          "model"
+        ],
+        [
+          "indexer",
+          "obj"
+        ],
+        [
+          "indexer",
+          "sql"
+        ],
+        [
+          "indexer",
+          "dlq"
+        ],
+        [
+          "orch",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "07",
+      "category": "events",
+      "title": "CDC-driven incremental indexing",
+      "scenario": "Update knowledge retrieval when authoritative records change.",
+      "path": "patterns/07-cdc-driven-incremental-indexing",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/07-cdc-driven-incremental-indexing/gcp.md",
+          "image": "patterns/07-cdc-driven-incremental-indexing/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/07-cdc-driven-incremental-indexing/aws.md",
+          "image": "patterns/07-cdc-driven-incremental-indexing/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/07-cdc-driven-incremental-indexing/azure.md",
+          "image": "patterns/07-cdc-driven-incremental-indexing/azure.svg"
+        }
+      ],
+      "roles": [
+        "sql",
+        "cdc",
+        "stream",
+        "indexer",
+        "embed",
+        "vec",
+        "obj",
+        "dlq",
+        "obs"
+      ],
+      "edges": [
+        [
+          "sql",
+          "cdc"
+        ],
+        [
+          "cdc",
+          "stream"
+        ],
+        [
+          "stream",
+          "indexer"
+        ],
+        [
+          "indexer",
+          "embed"
+        ],
+        [
+          "embed",
+          "vec"
+        ],
+        [
+          "indexer",
+          "obj"
+        ],
+        [
+          "indexer",
+          "sql"
+        ],
+        [
+          "indexer",
+          "dlq"
+        ],
+        [
+          "indexer",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "08",
+      "category": "caching",
+      "title": "Exact response cache",
+      "scenario": "Reduce repetitive low-risk requests with identical authorized context.",
+      "path": "patterns/08-exact-response-cache",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/08-exact-response-cache/gcp.md",
+          "image": "patterns/08-exact-response-cache/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/08-exact-response-cache/aws.md",
+          "image": "patterns/08-exact-response-cache/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/08-exact-response-cache/azure.md",
+          "image": "patterns/08-exact-response-cache/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "cache",
+        "model",
+        "guard",
+        "obs",
+        "notify"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "cache"
+        ],
+        [
+          "cache",
+          "app"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "app"
+        ],
+        [
+          "app",
+          "obs"
+        ],
+        [
+          "app",
+          "notify"
+        ],
+        [
+          "notify",
+          "u"
+        ]
+      ]
+    },
+    {
+      "id": "09",
+      "category": "caching",
+      "title": "Semantic response cache",
+      "scenario": "Reuse equivalent informational questions based on a similarity decision.",
+      "path": "patterns/09-semantic-response-cache",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/09-semantic-response-cache/gcp.md",
+          "image": "patterns/09-semantic-response-cache/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/09-semantic-response-cache/aws.md",
+          "image": "patterns/09-semantic-response-cache/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/09-semantic-response-cache/azure.md",
+          "image": "patterns/09-semantic-response-cache/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "embed",
+        "sem",
+        "model",
+        "guard",
+        "obs",
+        "notify"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "embed"
+        ],
+        [
+          "embed",
+          "sem"
+        ],
+        [
+          "sem",
+          "app"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "app"
+        ],
+        [
+          "app",
+          "obs"
+        ],
+        [
+          "app",
+          "notify"
+        ],
+        [
+          "notify",
+          "u"
+        ]
+      ]
+    },
+    {
+      "id": "10",
+      "category": "caching",
+      "title": "Prompt-prefix / context caching",
+      "scenario": "Reuse repeated long stable instructions or documents across model calls.",
+      "path": "patterns/10-prompt-prefix-context-caching",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/10-prompt-prefix-context-caching/gcp.md",
+          "image": "patterns/10-prompt-prefix-context-caching/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/10-prompt-prefix-context-caching/aws.md",
+          "image": "patterns/10-prompt-prefix-context-caching/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/10-prompt-prefix-context-caching/azure.md",
+          "image": "patterns/10-prompt-prefix-context-caching/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "app",
+        "policy",
+        "model",
+        "cache",
+        "obs",
+        "notify"
+      ],
+      "edges": [
+        [
+          "u",
+          "app"
+        ],
+        [
+          "app",
+          "policy"
+        ],
+        [
+          "policy",
+          "model"
+        ],
+        [
+          "app",
+          "cache"
+        ],
+        [
+          "app",
+          "obs"
+        ],
+        [
+          "app",
+          "notify"
+        ],
+        [
+          "notify",
+          "u"
+        ]
+      ]
+    },
+    {
+      "id": "11",
+      "category": "retrieval",
+      "title": "Baseline vector RAG",
+      "scenario": "Answer document questions with cited snippets.",
+      "path": "patterns/11-baseline-vector-rag",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/11-baseline-vector-rag/gcp.md",
+          "image": "patterns/11-baseline-vector-rag/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/11-baseline-vector-rag/aws.md",
+          "image": "patterns/11-baseline-vector-rag/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/11-baseline-vector-rag/azure.md",
+          "image": "patterns/11-baseline-vector-rag/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "embed",
+        "vec",
+        "model",
+        "guard",
+        "obj",
+        "indexer",
+        "obs"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "embed"
+        ],
+        [
+          "embed",
+          "vec"
+        ],
+        [
+          "vec",
+          "app"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "obj",
+          "indexer"
+        ],
+        [
+          "indexer",
+          "embed"
+        ],
+        [
+          "indexer",
+          "vec"
+        ],
+        [
+          "app",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "12",
+      "category": "retrieval",
+      "title": "Hybrid RAG with reranking",
+      "scenario": "Handle exact product identifiers and semantic questions together.",
+      "path": "patterns/12-hybrid-rag-with-reranking",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/12-hybrid-rag-with-reranking/gcp.md",
+          "image": "patterns/12-hybrid-rag-with-reranking/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/12-hybrid-rag-with-reranking/aws.md",
+          "image": "patterns/12-hybrid-rag-with-reranking/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/12-hybrid-rag-with-reranking/azure.md",
+          "image": "patterns/12-hybrid-rag-with-reranking/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "embed",
+        "hybrid",
+        "rerank",
+        "model",
+        "guard",
+        "obj",
+        "indexer"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "embed"
+        ],
+        [
+          "embed",
+          "hybrid"
+        ],
+        [
+          "app",
+          "hybrid"
+        ],
+        [
+          "hybrid",
+          "rerank"
+        ],
+        [
+          "rerank",
+          "app"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "obj",
+          "indexer"
+        ],
+        [
+          "indexer",
+          "hybrid"
+        ]
+      ]
+    },
+    {
+      "id": "13",
+      "category": "retrieval",
+      "title": "GraphRAG and knowledge graph",
+      "scenario": "Answer relationship questions using entity resolution and graph traversal.",
+      "path": "patterns/13-graphrag-and-knowledge-graph",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/13-graphrag-and-knowledge-graph/gcp.md",
+          "image": "patterns/13-graphrag-and-knowledge-graph/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/13-graphrag-and-knowledge-graph/aws.md",
+          "image": "patterns/13-graphrag-and-knowledge-graph/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/13-graphrag-and-knowledge-graph/azure.md",
+          "image": "patterns/13-graphrag-and-knowledge-graph/azure.svg"
+        }
+      ],
+      "roles": [
+        "obj",
+        "extract",
+        "indexer",
+        "graph",
+        "embed",
+        "vec",
+        "u",
+        "app",
+        "model",
+        "guard",
+        "sql"
+      ],
+      "edges": [
+        [
+          "obj",
+          "extract"
+        ],
+        [
+          "extract",
+          "indexer"
+        ],
+        [
+          "indexer",
+          "graph"
+        ],
+        [
+          "indexer",
+          "embed"
+        ],
+        [
+          "embed",
+          "vec"
+        ],
+        [
+          "u",
+          "app"
+        ],
+        [
+          "app",
+          "vec"
+        ],
+        [
+          "app",
+          "graph"
+        ],
+        [
+          "graph",
+          "app"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "indexer",
+          "sql"
+        ]
+      ]
+    },
+    {
+      "id": "14",
+      "category": "retrieval",
+      "title": "Multimodal document RAG",
+      "scenario": "Retrieve figures, tables, scanned reports and text with page-level provenance.",
+      "path": "patterns/14-multimodal-document-rag",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/14-multimodal-document-rag/gcp.md",
+          "image": "patterns/14-multimodal-document-rag/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/14-multimodal-document-rag/aws.md",
+          "image": "patterns/14-multimodal-document-rag/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/14-multimodal-document-rag/azure.md",
+          "image": "patterns/14-multimodal-document-rag/azure.svg"
+        }
+      ],
+      "roles": [
+        "obj",
+        "extract",
+        "indexer",
+        "embed",
+        "vec",
+        "sql",
+        "u",
+        "app",
+        "model",
+        "guard"
+      ],
+      "edges": [
+        [
+          "obj",
+          "extract"
+        ],
+        [
+          "extract",
+          "indexer"
+        ],
+        [
+          "indexer",
+          "embed"
+        ],
+        [
+          "embed",
+          "vec"
+        ],
+        [
+          "indexer",
+          "sql"
+        ],
+        [
+          "u",
+          "app"
+        ],
+        [
+          "app",
+          "vec"
+        ],
+        [
+          "vec",
+          "app"
+        ],
+        [
+          "app",
+          "obj"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ]
+      ]
+    },
+    {
+      "id": "15",
+      "category": "retrieval",
+      "title": "Agentic retrieval with bounded search",
+      "scenario": "Investigate difficult multi-hop questions without unrestricted autonomous loops.",
+      "path": "patterns/15-agentic-retrieval-with-bounded-search",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/15-agentic-retrieval-with-bounded-search/gcp.md",
+          "image": "patterns/15-agentic-retrieval-with-bounded-search/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/15-agentic-retrieval-with-bounded-search/aws.md",
+          "image": "patterns/15-agentic-retrieval-with-bounded-search/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/15-agentic-retrieval-with-bounded-search/azure.md",
+          "image": "patterns/15-agentic-retrieval-with-bounded-search/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "orch",
+        "policy",
+        "tool",
+        "hybrid",
+        "graph",
+        "model",
+        "judge",
+        "guard",
+        "sql"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "orch"
+        ],
+        [
+          "orch",
+          "policy"
+        ],
+        [
+          "orch",
+          "tool"
+        ],
+        [
+          "tool",
+          "hybrid"
+        ],
+        [
+          "tool",
+          "graph"
+        ],
+        [
+          "tool",
+          "orch"
+        ],
+        [
+          "orch",
+          "model"
+        ],
+        [
+          "model",
+          "judge"
+        ],
+        [
+          "judge",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "orch",
+          "sql"
+        ]
+      ]
+    },
+    {
+      "id": "16",
+      "category": "retrieval",
+      "title": "Federated retrieval and knowledge forest",
+      "scenario": "Search isolated knowledge domains without centralizing raw data.",
+      "path": "patterns/16-federated-retrieval-and-knowledge-forest",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/16-federated-retrieval-and-knowledge-forest/gcp.md",
+          "image": "patterns/16-federated-retrieval-and-knowledge-forest/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/16-federated-retrieval-and-knowledge-forest/aws.md",
+          "image": "patterns/16-federated-retrieval-and-knowledge-forest/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/16-federated-retrieval-and-knowledge-forest/azure.md",
+          "image": "patterns/16-federated-retrieval-and-knowledge-forest/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "policy",
+        "federate",
+        "hybrid",
+        "graph",
+        "join",
+        "model",
+        "guard",
+        "audit"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "policy"
+        ],
+        [
+          "policy",
+          "federate"
+        ],
+        [
+          "federate",
+          "hybrid"
+        ],
+        [
+          "federate",
+          "graph"
+        ],
+        [
+          "hybrid",
+          "join"
+        ],
+        [
+          "graph",
+          "join"
+        ],
+        [
+          "join",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "federate",
+          "audit"
+        ]
+      ]
+    },
+    {
+      "id": "17",
+      "category": "data",
+      "title": "Governed text-to-SQL and BI",
+      "scenario": "Generate constrained analytical queries over business data.",
+      "path": "patterns/17-governed-text-to-sql-and-bi",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/17-governed-text-to-sql-and-bi/gcp.md",
+          "image": "patterns/17-governed-text-to-sql-and-bi/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/17-governed-text-to-sql-and-bi/aws.md",
+          "image": "patterns/17-governed-text-to-sql-and-bi/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/17-governed-text-to-sql-and-bi/azure.md",
+          "image": "patterns/17-governed-text-to-sql-and-bi/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "catalog",
+        "model",
+        "policy",
+        "tool",
+        "lake",
+        "judge",
+        "guard",
+        "audit"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "catalog"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "policy"
+        ],
+        [
+          "policy",
+          "tool"
+        ],
+        [
+          "tool",
+          "lake"
+        ],
+        [
+          "tool",
+          "judge"
+        ],
+        [
+          "judge",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "app",
+          "audit"
+        ]
+      ]
+    },
+    {
+      "id": "18",
+      "category": "data",
+      "title": "Long-term memory with consent",
+      "scenario": "Persist useful preferences or approved business records across sessions.",
+      "path": "patterns/18-long-term-memory-with-consent",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/18-long-term-memory-with-consent/gcp.md",
+          "image": "patterns/18-long-term-memory-with-consent/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/18-long-term-memory-with-consent/aws.md",
+          "image": "patterns/18-long-term-memory-with-consent/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/18-long-term-memory-with-consent/azure.md",
+          "image": "patterns/18-long-term-memory-with-consent/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "app",
+        "policy",
+        "nosql",
+        "embed",
+        "vec",
+        "model",
+        "guard",
+        "sql",
+        "audit"
+      ],
+      "edges": [
+        [
+          "u",
+          "app"
+        ],
+        [
+          "app",
+          "policy"
+        ],
+        [
+          "app",
+          "nosql"
+        ],
+        [
+          "app",
+          "embed"
+        ],
+        [
+          "embed",
+          "vec"
+        ],
+        [
+          "vec",
+          "app"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "policy",
+          "sql"
+        ],
+        [
+          "app",
+          "audit"
+        ]
+      ]
+    },
+    {
+      "id": "19",
+      "category": "agents",
+      "title": "Deterministic intent routing and workflow FSM",
+      "scenario": "Govern a domain-specific multi-agent application with fixed contracts.",
+      "path": "patterns/19-deterministic-intent-routing-and-workflow-fsm",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/19-deterministic-intent-routing-and-workflow-fsm/gcp.md",
+          "image": "patterns/19-deterministic-intent-routing-and-workflow-fsm/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/19-deterministic-intent-routing-and-workflow-fsm/aws.md",
+          "image": "patterns/19-deterministic-intent-routing-and-workflow-fsm/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/19-deterministic-intent-routing-and-workflow-fsm/azure.md",
+          "image": "patterns/19-deterministic-intent-routing-and-workflow-fsm/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "auth",
+        "app",
+        "registry",
+        "policy",
+        "orch",
+        "tool",
+        "model",
+        "judge",
+        "guard",
+        "sql",
+        "audit"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "auth"
+        ],
+        [
+          "auth",
+          "app"
+        ],
+        [
+          "app",
+          "registry"
+        ],
+        [
+          "app",
+          "policy"
+        ],
+        [
+          "policy",
+          "orch"
+        ],
+        [
+          "orch",
+          "tool"
+        ],
+        [
+          "orch",
+          "model"
+        ],
+        [
+          "tool",
+          "judge"
+        ],
+        [
+          "model",
+          "judge"
+        ],
+        [
+          "judge",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "orch",
+          "sql"
+        ],
+        [
+          "orch",
+          "audit"
+        ]
+      ]
+    },
+    {
+      "id": "20",
+      "category": "agents",
+      "title": "Hierarchical orchestrator-worker",
+      "scenario": "Divide complex research or processing into bounded parallel subtasks.",
+      "path": "patterns/20-hierarchical-orchestrator-worker",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/20-hierarchical-orchestrator-worker/gcp.md",
+          "image": "patterns/20-hierarchical-orchestrator-worker/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/20-hierarchical-orchestrator-worker/aws.md",
+          "image": "patterns/20-hierarchical-orchestrator-worker/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/20-hierarchical-orchestrator-worker/azure.md",
+          "image": "patterns/20-hierarchical-orchestrator-worker/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "app",
+        "orch",
+        "q",
+        "tool",
+        "model",
+        "join",
+        "judge",
+        "guard",
+        "sql"
+      ],
+      "edges": [
+        [
+          "u",
+          "app"
+        ],
+        [
+          "app",
+          "orch"
+        ],
+        [
+          "orch",
+          "q"
+        ],
+        [
+          "q",
+          "tool"
+        ],
+        [
+          "q",
+          "app"
+        ],
+        [
+          "tool",
+          "model"
+        ],
+        [
+          "tool",
+          "join"
+        ],
+        [
+          "model",
+          "join"
+        ],
+        [
+          "join",
+          "judge"
+        ],
+        [
+          "judge",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "orch",
+          "sql"
+        ]
+      ]
+    },
+    {
+      "id": "21",
+      "category": "agents",
+      "title": "Durable approval and saga workflow",
+      "scenario": "Approve model-proposed external actions and compensate reversible steps.",
+      "path": "patterns/21-durable-approval-and-saga-workflow",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/21-durable-approval-and-saga-workflow/gcp.md",
+          "image": "patterns/21-durable-approval-and-saga-workflow/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/21-durable-approval-and-saga-workflow/aws.md",
+          "image": "patterns/21-durable-approval-and-saga-workflow/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/21-durable-approval-and-saga-workflow/azure.md",
+          "image": "patterns/21-durable-approval-and-saga-workflow/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "app",
+        "orch",
+        "model",
+        "policy",
+        "human",
+        "tool",
+        "sql",
+        "audit",
+        "notify"
+      ],
+      "edges": [
+        [
+          "u",
+          "app"
+        ],
+        [
+          "app",
+          "orch"
+        ],
+        [
+          "orch",
+          "model"
+        ],
+        [
+          "model",
+          "policy"
+        ],
+        [
+          "policy",
+          "human"
+        ],
+        [
+          "human",
+          "orch"
+        ],
+        [
+          "orch",
+          "tool"
+        ],
+        [
+          "tool",
+          "sql"
+        ],
+        [
+          "orch",
+          "audit"
+        ],
+        [
+          "orch",
+          "notify"
+        ],
+        [
+          "notify",
+          "u"
+        ]
+      ]
+    },
+    {
+      "id": "22",
+      "category": "agents",
+      "title": "MCP / A2A controlled integration",
+      "scenario": "Use remote tools and delegated specialist services under a trust boundary.",
+      "path": "patterns/22-mcp-a2a-controlled-integration",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/22-mcp-a2a-controlled-integration/gcp.md",
+          "image": "patterns/22-mcp-a2a-controlled-integration/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/22-mcp-a2a-controlled-integration/aws.md",
+          "image": "patterns/22-mcp-a2a-controlled-integration/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/22-mcp-a2a-controlled-integration/azure.md",
+          "image": "patterns/22-mcp-a2a-controlled-integration/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "registry",
+        "policy",
+        "tool",
+        "model",
+        "guard",
+        "audit",
+        "obs"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "registry"
+        ],
+        [
+          "app",
+          "policy"
+        ],
+        [
+          "policy",
+          "tool"
+        ],
+        [
+          "tool",
+          "model"
+        ],
+        [
+          "tool",
+          "app"
+        ],
+        [
+          "app",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "tool",
+          "audit"
+        ],
+        [
+          "app",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "23",
+      "category": "agents",
+      "title": "Reflection, evaluator and consensus",
+      "scenario": "Improve verifiable outputs using independent evaluation and bounded revision.",
+      "path": "patterns/23-reflection-evaluator-and-consensus",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/23-reflection-evaluator-and-consensus/gcp.md",
+          "image": "patterns/23-reflection-evaluator-and-consensus/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/23-reflection-evaluator-and-consensus/aws.md",
+          "image": "patterns/23-reflection-evaluator-and-consensus/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/23-reflection-evaluator-and-consensus/azure.md",
+          "image": "patterns/23-reflection-evaluator-and-consensus/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "app",
+        "model",
+        "judge",
+        "orch",
+        "model2",
+        "guard",
+        "sql",
+        "obs"
+      ],
+      "edges": [
+        [
+          "u",
+          "app"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "judge"
+        ],
+        [
+          "judge",
+          "orch"
+        ],
+        [
+          "orch",
+          "model2"
+        ],
+        [
+          "model2",
+          "judge"
+        ],
+        [
+          "judge",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "orch",
+          "sql"
+        ],
+        [
+          "app",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "24",
+      "category": "platform",
+      "title": "Enterprise model gateway with routing and circuit breaking",
+      "scenario": "Centralize policy, usage accounting and model failover across teams.",
+      "path": "patterns/24-enterprise-model-gateway-with-routing-and-circuit-breaking",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/24-enterprise-model-gateway-with-routing-and-circuit-breaking/gcp.md",
+          "image": "patterns/24-enterprise-model-gateway-with-routing-and-circuit-breaking/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/24-enterprise-model-gateway-with-routing-and-circuit-breaking/aws.md",
+          "image": "patterns/24-enterprise-model-gateway-with-routing-and-circuit-breaking/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/24-enterprise-model-gateway-with-routing-and-circuit-breaking/azure.md",
+          "image": "patterns/24-enterprise-model-gateway-with-routing-and-circuit-breaking/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "auth",
+        "app",
+        "policy",
+        "cache",
+        "model",
+        "model2",
+        "guard",
+        "sql",
+        "obs"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "auth"
+        ],
+        [
+          "auth",
+          "app"
+        ],
+        [
+          "app",
+          "policy"
+        ],
+        [
+          "app",
+          "cache"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "app",
+          "model2"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "model2",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "app",
+          "sql"
+        ],
+        [
+          "app",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "25",
+      "category": "platform",
+      "title": "Multi-tenant AI SaaS with isolation",
+      "scenario": "Host multiple enterprise customers using a shared control plane and isolated data boundaries.",
+      "path": "patterns/25-multi-tenant-ai-saas-with-isolation",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/25-multi-tenant-ai-saas-with-isolation/gcp.md",
+          "image": "patterns/25-multi-tenant-ai-saas-with-isolation/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/25-multi-tenant-ai-saas-with-isolation/aws.md",
+          "image": "patterns/25-multi-tenant-ai-saas-with-isolation/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/25-multi-tenant-ai-saas-with-isolation/azure.md",
+          "image": "patterns/25-multi-tenant-ai-saas-with-isolation/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "auth",
+        "app",
+        "policy",
+        "registry",
+        "orch",
+        "model",
+        "vec",
+        "sql",
+        "cache",
+        "audit",
+        "obs"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "auth"
+        ],
+        [
+          "auth",
+          "app"
+        ],
+        [
+          "app",
+          "policy"
+        ],
+        [
+          "app",
+          "registry"
+        ],
+        [
+          "app",
+          "orch"
+        ],
+        [
+          "orch",
+          "model"
+        ],
+        [
+          "orch",
+          "vec"
+        ],
+        [
+          "orch",
+          "sql"
+        ],
+        [
+          "app",
+          "cache"
+        ],
+        [
+          "orch",
+          "audit"
+        ],
+        [
+          "app",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "26",
+      "category": "platform",
+      "title": "Private network and zero-trust AI landing zone",
+      "scenario": "Run regulated internal applications without public model/data endpoints where supported.",
+      "path": "patterns/26-private-network-and-zero-trust-ai-landing-zone",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/26-private-network-and-zero-trust-ai-landing-zone/gcp.md",
+          "image": "patterns/26-private-network-and-zero-trust-ai-landing-zone/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/26-private-network-and-zero-trust-ai-landing-zone/aws.md",
+          "image": "patterns/26-private-network-and-zero-trust-ai-landing-zone/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/26-private-network-and-zero-trust-ai-landing-zone/azure.md",
+          "image": "patterns/26-private-network-and-zero-trust-ai-landing-zone/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "auth",
+        "zone",
+        "app",
+        "policy",
+        "model",
+        "sql",
+        "vec",
+        "secrets",
+        "audit",
+        "obs"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "auth"
+        ],
+        [
+          "auth",
+          "zone"
+        ],
+        [
+          "zone",
+          "app"
+        ],
+        [
+          "app",
+          "policy"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "app",
+          "sql"
+        ],
+        [
+          "app",
+          "vec"
+        ],
+        [
+          "app",
+          "secrets"
+        ],
+        [
+          "app",
+          "audit"
+        ],
+        [
+          "app",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "27",
+      "category": "platform",
+      "title": "Self-hosted GPU inference on Kubernetes",
+      "scenario": "Serve open-weight models in owned infrastructure for control and tuning.",
+      "path": "patterns/27-self-hosted-gpu-inference-on-kubernetes",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/27-self-hosted-gpu-inference-on-kubernetes/gcp.md",
+          "image": "patterns/27-self-hosted-gpu-inference-on-kubernetes/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/27-self-hosted-gpu-inference-on-kubernetes/aws.md",
+          "image": "patterns/27-self-hosted-gpu-inference-on-kubernetes/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/27-self-hosted-gpu-inference-on-kubernetes/azure.md",
+          "image": "patterns/27-self-hosted-gpu-inference-on-kubernetes/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "lb",
+        "gpu",
+        "art",
+        "obs",
+        "guard",
+        "policy",
+        "obj"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "lb"
+        ],
+        [
+          "lb",
+          "gpu"
+        ],
+        [
+          "art",
+          "gpu"
+        ],
+        [
+          "gpu",
+          "obs"
+        ],
+        [
+          "gpu",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "lb",
+          "policy"
+        ],
+        [
+          "gpu",
+          "obj"
+        ]
+      ]
+    },
+    {
+      "id": "28",
+      "category": "platform",
+      "title": "LLMOps release and evaluation pipeline",
+      "scenario": "Promote prompts, models, retrieval indexes and agents through controlled stages.",
+      "path": "patterns/28-llmops-release-and-evaluation-pipeline",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/28-llmops-release-and-evaluation-pipeline/gcp.md",
+          "image": "patterns/28-llmops-release-and-evaluation-pipeline/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/28-llmops-release-and-evaluation-pipeline/aws.md",
+          "image": "patterns/28-llmops-release-and-evaluation-pipeline/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/28-llmops-release-and-evaluation-pipeline/azure.md",
+          "image": "patterns/28-llmops-release-and-evaluation-pipeline/azure.svg"
+        }
+      ],
+      "roles": [
+        "ci",
+        "art",
+        "train",
+        "judge",
+        "human",
+        "registry",
+        "app",
+        "obs",
+        "lake",
+        "audit"
+      ],
+      "edges": [
+        [
+          "ci",
+          "art"
+        ],
+        [
+          "art",
+          "train"
+        ],
+        [
+          "train",
+          "art"
+        ],
+        [
+          "art",
+          "judge"
+        ],
+        [
+          "judge",
+          "human"
+        ],
+        [
+          "human",
+          "registry"
+        ],
+        [
+          "registry",
+          "app"
+        ],
+        [
+          "app",
+          "obs"
+        ],
+        [
+          "obs",
+          "lake"
+        ],
+        [
+          "judge",
+          "audit"
+        ]
+      ]
+    },
+    {
+      "id": "29",
+      "category": "platform",
+      "title": "Multi-region availability and disaster recovery",
+      "scenario": "Keep regional failures from destroying availability or authoritative records.",
+      "path": "patterns/29-multi-region-availability-and-disaster-recovery",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/29-multi-region-availability-and-disaster-recovery/gcp.md",
+          "image": "patterns/29-multi-region-availability-and-disaster-recovery/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/29-multi-region-availability-and-disaster-recovery/aws.md",
+          "image": "patterns/29-multi-region-availability-and-disaster-recovery/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/29-multi-region-availability-and-disaster-recovery/azure.md",
+          "image": "patterns/29-multi-region-availability-and-disaster-recovery/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "region2",
+        "model",
+        "model2",
+        "sql",
+        "obj",
+        "obs"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "edge",
+          "region2"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "region2",
+          "model2"
+        ],
+        [
+          "app",
+          "sql"
+        ],
+        [
+          "region2",
+          "sql"
+        ],
+        [
+          "app",
+          "obj"
+        ],
+        [
+          "region2",
+          "obj"
+        ],
+        [
+          "app",
+          "obs"
+        ],
+        [
+          "region2",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "30",
+      "category": "platform",
+      "title": "Audit, evidence and AI trust control plane",
+      "scenario": "Collect proof of decisions, policy checks, data lineage and model versions.",
+      "path": "patterns/30-audit-evidence-and-ai-trust-control-plane",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/30-audit-evidence-and-ai-trust-control-plane/gcp.md",
+          "image": "patterns/30-audit-evidence-and-ai-trust-control-plane/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/30-audit-evidence-and-ai-trust-control-plane/aws.md",
+          "image": "patterns/30-audit-evidence-and-ai-trust-control-plane/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/30-audit-evidence-and-ai-trust-control-plane/azure.md",
+          "image": "patterns/30-audit-evidence-and-ai-trust-control-plane/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "policy",
+        "model",
+        "judge",
+        "guard",
+        "registry",
+        "audit",
+        "lake",
+        "obs"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "policy"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "judge"
+        ],
+        [
+          "judge",
+          "guard"
+        ],
+        [
+          "app",
+          "registry"
+        ],
+        [
+          "app",
+          "audit"
+        ],
+        [
+          "policy",
+          "audit"
+        ],
+        [
+          "judge",
+          "audit"
+        ],
+        [
+          "audit",
+          "lake"
+        ],
+        [
+          "app",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "31",
+      "category": "data",
+      "title": "AI knowledge ingestion and data lineage",
+      "scenario": "Build authoritative governed indexes from diverse sources.",
+      "path": "patterns/31-ai-knowledge-ingestion-and-data-lineage",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/31-ai-knowledge-ingestion-and-data-lineage/gcp.md",
+          "image": "patterns/31-ai-knowledge-ingestion-and-data-lineage/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/31-ai-knowledge-ingestion-and-data-lineage/aws.md",
+          "image": "patterns/31-ai-knowledge-ingestion-and-data-lineage/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/31-ai-knowledge-ingestion-and-data-lineage/azure.md",
+          "image": "patterns/31-ai-knowledge-ingestion-and-data-lineage/azure.svg"
+        }
+      ],
+      "roles": [
+        "obj",
+        "bus",
+        "q",
+        "extract",
+        "indexer",
+        "sql",
+        "embed",
+        "vec",
+        "graph",
+        "catalog",
+        "audit",
+        "dlq"
+      ],
+      "edges": [
+        [
+          "obj",
+          "bus"
+        ],
+        [
+          "bus",
+          "q"
+        ],
+        [
+          "q",
+          "extract"
+        ],
+        [
+          "extract",
+          "indexer"
+        ],
+        [
+          "indexer",
+          "sql"
+        ],
+        [
+          "indexer",
+          "embed"
+        ],
+        [
+          "embed",
+          "vec"
+        ],
+        [
+          "indexer",
+          "graph"
+        ],
+        [
+          "indexer",
+          "catalog"
+        ],
+        [
+          "indexer",
+          "audit"
+        ],
+        [
+          "indexer",
+          "dlq"
+        ]
+      ]
+    },
+    {
+      "id": "32",
+      "category": "platform",
+      "title": "High-throughput compound AI system",
+      "scenario": "Combine retrieval, specialized models and deterministic processing under explicit latency budgets.",
+      "path": "patterns/32-high-throughput-compound-ai-system",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/32-high-throughput-compound-ai-system/gcp.md",
+          "image": "patterns/32-high-throughput-compound-ai-system/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/32-high-throughput-compound-ai-system/aws.md",
+          "image": "patterns/32-high-throughput-compound-ai-system/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/32-high-throughput-compound-ai-system/azure.md",
+          "image": "patterns/32-high-throughput-compound-ai-system/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "orch",
+        "hybrid",
+        "tool",
+        "model",
+        "join",
+        "judge",
+        "guard",
+        "cache",
+        "obs"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "orch"
+        ],
+        [
+          "orch",
+          "hybrid"
+        ],
+        [
+          "orch",
+          "tool"
+        ],
+        [
+          "orch",
+          "model"
+        ],
+        [
+          "hybrid",
+          "join"
+        ],
+        [
+          "tool",
+          "join"
+        ],
+        [
+          "model",
+          "join"
+        ],
+        [
+          "join",
+          "judge"
+        ],
+        [
+          "judge",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "orch",
+          "cache"
+        ],
+        [
+          "orch",
+          "obs"
+        ]
+      ]
+    },
+    {
+      "id": "33",
+      "category": "platform",
+      "title": "Real-time multimodal voice AI",
+      "scenario": "Support interactive voice/image input with model-based reasoning and output streaming.",
+      "path": "patterns/33-real-time-multimodal-voice-ai",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/33-real-time-multimodal-voice-ai/gcp.md",
+          "image": "patterns/33-real-time-multimodal-voice-ai/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/33-real-time-multimodal-voice-ai/aws.md",
+          "image": "patterns/33-real-time-multimodal-voice-ai/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/33-real-time-multimodal-voice-ai/azure.md",
+          "image": "patterns/33-real-time-multimodal-voice-ai/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "model",
+        "guard",
+        "nosql",
+        "obs",
+        "audit"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "app"
+        ],
+        [
+          "app",
+          "u"
+        ],
+        [
+          "app",
+          "guard"
+        ],
+        [
+          "app",
+          "nosql"
+        ],
+        [
+          "app",
+          "obs"
+        ],
+        [
+          "app",
+          "audit"
+        ]
+      ]
+    },
+    {
+      "id": "34",
+      "category": "platform",
+      "title": "Model fine-tuning and deployment",
+      "scenario": "Adapt models using curated data only after prompting and retrieval baselines.",
+      "path": "patterns/34-model-fine-tuning-and-deployment",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/34-model-fine-tuning-and-deployment/gcp.md",
+          "image": "patterns/34-model-fine-tuning-and-deployment/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/34-model-fine-tuning-and-deployment/aws.md",
+          "image": "patterns/34-model-fine-tuning-and-deployment/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/34-model-fine-tuning-and-deployment/azure.md",
+          "image": "patterns/34-model-fine-tuning-and-deployment/azure.svg"
+        }
+      ],
+      "roles": [
+        "obj",
+        "catalog",
+        "train",
+        "art",
+        "judge",
+        "human",
+        "registry",
+        "model",
+        "gpu",
+        "obs",
+        "audit"
+      ],
+      "edges": [
+        [
+          "obj",
+          "catalog"
+        ],
+        [
+          "catalog",
+          "train"
+        ],
+        [
+          "train",
+          "art"
+        ],
+        [
+          "art",
+          "judge"
+        ],
+        [
+          "judge",
+          "human"
+        ],
+        [
+          "human",
+          "registry"
+        ],
+        [
+          "registry",
+          "model"
+        ],
+        [
+          "registry",
+          "gpu"
+        ],
+        [
+          "model",
+          "obs"
+        ],
+        [
+          "gpu",
+          "obs"
+        ],
+        [
+          "judge",
+          "audit"
+        ]
+      ]
+    },
+    {
+      "id": "35",
+      "category": "data",
+      "title": "Polyglot persistence for enterprise AI",
+      "scenario": "Use relational, document, object, cache, vector and graph stores for distinct responsibilities.",
+      "path": "patterns/35-polyglot-persistence-for-enterprise-ai",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/35-polyglot-persistence-for-enterprise-ai/gcp.md",
+          "image": "patterns/35-polyglot-persistence-for-enterprise-ai/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/35-polyglot-persistence-for-enterprise-ai/aws.md",
+          "image": "patterns/35-polyglot-persistence-for-enterprise-ai/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/35-polyglot-persistence-for-enterprise-ai/azure.md",
+          "image": "patterns/35-polyglot-persistence-for-enterprise-ai/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "app",
+        "sql",
+        "nosql",
+        "obj",
+        "cache",
+        "cdc",
+        "indexer",
+        "vec",
+        "graph",
+        "model",
+        "guard",
+        "audit"
+      ],
+      "edges": [
+        [
+          "u",
+          "app"
+        ],
+        [
+          "app",
+          "sql"
+        ],
+        [
+          "app",
+          "nosql"
+        ],
+        [
+          "app",
+          "obj"
+        ],
+        [
+          "app",
+          "cache"
+        ],
+        [
+          "sql",
+          "cdc"
+        ],
+        [
+          "cdc",
+          "indexer"
+        ],
+        [
+          "obj",
+          "indexer"
+        ],
+        [
+          "indexer",
+          "vec"
+        ],
+        [
+          "indexer",
+          "graph"
+        ],
+        [
+          "app",
+          "vec"
+        ],
+        [
+          "app",
+          "graph"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "app",
+          "audit"
+        ]
+      ]
+    },
+    {
+      "id": "36",
+      "category": "security",
+      "title": "Adversarial AI security and runtime containment",
+      "scenario": "Prevent untrusted input, models and tools from bypassing authorization.",
+      "path": "patterns/36-adversarial-ai-security-and-runtime-containment",
+      "clouds": [
+        {
+          "provider": "gcp",
+          "document": "patterns/36-adversarial-ai-security-and-runtime-containment/gcp.md",
+          "image": "patterns/36-adversarial-ai-security-and-runtime-containment/gcp.svg"
+        },
+        {
+          "provider": "aws",
+          "document": "patterns/36-adversarial-ai-security-and-runtime-containment/aws.md",
+          "image": "patterns/36-adversarial-ai-security-and-runtime-containment/aws.svg"
+        },
+        {
+          "provider": "azure",
+          "document": "patterns/36-adversarial-ai-security-and-runtime-containment/azure.md",
+          "image": "patterns/36-adversarial-ai-security-and-runtime-containment/azure.svg"
+        }
+      ],
+      "roles": [
+        "u",
+        "edge",
+        "app",
+        "policy",
+        "guard",
+        "model",
+        "tool",
+        "audit",
+        "obs"
+      ],
+      "edges": [
+        [
+          "u",
+          "edge"
+        ],
+        [
+          "edge",
+          "app"
+        ],
+        [
+          "app",
+          "policy"
+        ],
+        [
+          "app",
+          "guard"
+        ],
+        [
+          "app",
+          "model"
+        ],
+        [
+          "model",
+          "guard"
+        ],
+        [
+          "guard",
+          "policy"
+        ],
+        [
+          "policy",
+          "tool"
+        ],
+        [
+          "tool",
+          "guard"
+        ],
+        [
+          "guard",
+          "u"
+        ],
+        [
+          "policy",
+          "audit"
+        ],
+        [
+          "tool",
+          "audit"
+        ],
+        [
+          "app",
+          "obs"
+        ]
+      ]
+    }
+  ],
+  "services": {
+    "u": [
+      "User / client",
+      "Web / mobile client",
+      "Web / mobile client",
+      "Web / mobile client"
+    ],
+    "edge": [
+      "API ingress",
+      "Cloud Load Balancing + Cloud Armor",
+      "API Gateway + AWS WAF (CloudFront where applicable)",
+      "Front Door + WAF / API Management"
+    ],
+    "auth": [
+      "Identity and authorization",
+      "Identity Platform / enterprise OIDC + IAM",
+      "Cognito / enterprise OIDC + IAM",
+      "Microsoft Entra ID + RBAC"
+    ],
+    "app": [
+      "Application runtime",
+      "Cloud Run",
+      "ECS Fargate",
+      "Azure Container Apps"
+    ],
+    "fn": [
+      "Event handler",
+      "Cloud Run functions",
+      "Lambda",
+      "Azure Functions"
+    ],
+    "orch": [
+      "Durable workflow",
+      "Workflows",
+      "Step Functions Standard",
+      "Durable Functions"
+    ],
+    "bus": [
+      "Event router",
+      "Eventarc",
+      "EventBridge",
+      "Event Grid"
+    ],
+    "q": [
+      "Durable queue",
+      "Pub/Sub subscription",
+      "SQS",
+      "Service Bus queue"
+    ],
+    "dlq": [
+      "Dead-letter destination",
+      "Pub/Sub dead-letter topic",
+      "SQS dead-letter queue",
+      "Service Bus DLQ"
+    ],
+    "stream": [
+      "Streaming log",
+      "Pub/Sub / Managed Service for Apache Kafka",
+      "Kinesis Data Streams / MSK",
+      "Event Hubs"
+    ],
+    "proc": [
+      "Stream processor",
+      "Dataflow",
+      "Managed Service for Apache Flink",
+      "Azure Stream Analytics / Flink"
+    ],
+    "timer": [
+      "Schedule",
+      "Cloud Scheduler",
+      "EventBridge Scheduler",
+      "Functions timer"
+    ],
+    "obj": [
+      "Object store",
+      "Cloud Storage",
+      "S3",
+      "Blob Storage"
+    ],
+    "sql": [
+      "Transactional ledger",
+      "Cloud SQL PostgreSQL / AlloyDB",
+      "RDS PostgreSQL / Aurora PostgreSQL",
+      "Azure Database for PostgreSQL"
+    ],
+    "nosql": [
+      "Document / state store",
+      "Firestore",
+      "DynamoDB",
+      "Cosmos DB for NoSQL"
+    ],
+    "cache": [
+      "Exact cache",
+      "Memorystore (Redis / Valkey)",
+      "ElastiCache (Valkey / Redis OSS)",
+      "Azure Managed Redis"
+    ],
+    "sem": [
+      "Semantic response cache",
+      "Memorystore + application ANN store",
+      "ElastiCache vector search (supported configuration)",
+      "Azure Managed Redis vector search / AI Search"
+    ],
+    "model": [
+      "Managed model API",
+      "Gemini on Google Cloud AI platform",
+      "Amazon Bedrock model invocation",
+      "Azure OpenAI / Foundry model deployment"
+    ],
+    "model2": [
+      "Secondary model endpoint",
+      "Second eligible Gemini/model deployment",
+      "Alternate Bedrock model / regional endpoint",
+      "Alternate Foundry model deployment"
+    ],
+    "embed": [
+      "Embedding model",
+      "Google Cloud embedding endpoint",
+      "Bedrock embedding model",
+      "Azure OpenAI embeddings"
+    ],
+    "vec": [
+      "Vector search index",
+      "Vertex AI Vector Search / equivalent Agent Platform vector search",
+      "OpenSearch Service / Serverless vector index",
+      "Azure AI Search vector index"
+    ],
+    "hybrid": [
+      "Hybrid retrieval",
+      "AlloyDB pgvector + text search or Vector Search + text retriever",
+      "OpenSearch lexical + vector search",
+      "Azure AI Search hybrid search"
+    ],
+    "graph": [
+      "Knowledge graph",
+      "Spanner Graph",
+      "Neptune Database / Neptune Analytics",
+      "Cosmos DB for Apache Gremlin"
+    ],
+    "extract": [
+      "Document parsing",
+      "Document AI + Cloud Run",
+      "Textract + Lambda / ECS",
+      "Azure AI Document Intelligence + Functions"
+    ],
+    "rerank": [
+      "Retrieval reranker",
+      "Cloud Run reranker / ranking endpoint",
+      "Bedrock rerank supported model / ECS",
+      "AI Search semantic ranker / custom reranker"
+    ],
+    "policy": [
+      "Policy decision service",
+      "Cloud Run policy service (OPA / custom)",
+      "ECS/Lambda policy service (OPA / custom)",
+      "Container Apps policy service (OPA / custom)"
+    ],
+    "guard": [
+      "Content / output validation",
+      "Model safety filters + application validator",
+      "Bedrock Guardrails + schema validator",
+      "Azure AI Content Safety + schema validator"
+    ],
+    "registry": [
+      "Versioned contract/agent registry",
+      "Cloud SQL + Artifact Registry",
+      "Aurora / DynamoDB + ECR",
+      "Azure PostgreSQL + Container Registry"
+    ],
+    "secrets": [
+      "Keys / secret boundary",
+      "Cloud KMS + Secret Manager",
+      "KMS + Secrets Manager",
+      "Key Vault / managed HSM"
+    ],
+    "obs": [
+      "Telemetry and alarms",
+      "Cloud Logging / Monitoring / Trace + OpenTelemetry",
+      "CloudWatch / X-Ray + OpenTelemetry",
+      "Azure Monitor / App Insights + OpenTelemetry"
+    ],
+    "audit": [
+      "Evidence archive",
+      "Cloud Storage retention policy + audit logs",
+      "S3 Object Lock + CloudTrail",
+      "Immutable Blob Storage + Activity Log"
+    ],
+    "tool": [
+      "Registered tool adapter",
+      "Private Cloud Run service",
+      "Private ECS/Lambda adapter",
+      "Private Container Apps adapter"
+    ],
+    "judge": [
+      "Evaluator / verifier",
+      "Cloud Run + approved model endpoint",
+      "ECS/Lambda + approved Bedrock model",
+      "Container Apps + approved model deployment"
+    ],
+    "human": [
+      "Human approval",
+      "Cloud Run approval app + Workflows callback",
+      "Approval app + Step Functions task token",
+      "Approval app + Durable Functions external event"
+    ],
+    "gpu": [
+      "Owned inference runtime",
+      "GKE GPU node pools + vLLM / Triton",
+      "EKS GPU node groups + vLLM / Triton",
+      "AKS GPU node pools + vLLM / Triton"
+    ],
+    "lb": [
+      "Inference routing",
+      "GKE Gateway / inference scheduler",
+      "EKS ALB + inference scheduler",
+      "AKS ingress + inference scheduler"
+    ],
+    "train": [
+      "Training / fine-tuning",
+      "Vertex AI custom training / supported tuning",
+      "SageMaker AI training / supported Bedrock customization",
+      "Azure ML jobs / supported Foundry fine-tuning"
+    ],
+    "ci": [
+      "Delivery pipeline",
+      "Cloud Build / Cloud Deploy / GitHub Actions",
+      "CodeBuild / CodePipeline / GitHub Actions",
+      "Azure Pipelines / GitHub Actions"
+    ],
+    "art": [
+      "Versioned artifacts",
+      "Artifact Registry + Cloud Storage",
+      "ECR + S3",
+      "Container Registry + Blob Storage"
+    ],
+    "lake": [
+      "Analytics lake / warehouse",
+      "BigQuery + Cloud Storage",
+      "S3 + Glue / Athena / Redshift",
+      "ADLS + Fabric / Synapse"
+    ],
+    "cdc": [
+      "Change data capture",
+      "Datastream / transactional outbox relay",
+      "DMS / outbox relay",
+      "Debezium / outbox relay + Event Hubs"
+    ],
+    "notify": [
+      "Result notification",
+      "Cloud Run webhook / Pub/Sub",
+      "SNS / API Gateway WebSocket",
+      "Event Grid / Web PubSub"
+    ],
+    "indexer": [
+      "Indexing worker",
+      "Cloud Run jobs / Dataflow",
+      "ECS tasks / Lambda",
+      "Container Apps jobs / Functions"
+    ],
+    "catalog": [
+      "Data catalog and lineage",
+      "Dataplex Universal Catalog",
+      "Glue Data Catalog / DataZone",
+      "Microsoft Purview"
+    ],
+    "zone": [
+      "Private connectivity",
+      "VPC, PSC, private service access as supported",
+      "VPC endpoints / PrivateLink as supported",
+      "VNet integration, Private Link and private DNS"
+    ],
+    "region2": [
+      "Regional standby application",
+      "Cloud Run in secondary region",
+      "ECS Fargate in secondary region",
+      "Container Apps in secondary region"
+    ],
+    "federate": [
+      "Tenant-aware retrieval fan-out",
+      "Cloud Run federated query workers",
+      "ECS federated query workers",
+      "Container Apps federated query workers"
+    ],
+    "join": [
+      "Merge / deterministic reducer",
+      "Cloud Run reducer",
+      "ECS/Lambda reducer",
+      "Container Apps / Functions reducer"
+    ]
+  }
+}
