@@ -69,6 +69,11 @@
         "document": "incidents/patterns/01-synchronous-genai-api.md",
         "image": "incidents/patterns/01-synchronous-genai-api.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/01-synchronous-genai-api.md",
+        "week": "01",
+        "questions": 6
       }
     },
     {
@@ -141,6 +146,11 @@
         "document": "incidents/patterns/02-streaming-conversational-assistant.md",
         "image": "incidents/patterns/02-streaming-conversational-assistant.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/02-streaming-conversational-assistant.md",
+        "week": "01",
+        "questions": 6
       }
     },
     {
@@ -224,6 +234,11 @@
         "document": "incidents/patterns/03-event-triggered-file-processing.md",
         "image": "incidents/patterns/03-event-triggered-file-processing.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/03-event-triggered-file-processing.md",
+        "week": "02",
+        "questions": 6
       }
     },
     {
@@ -316,6 +331,11 @@
         "document": "incidents/patterns/04-asynchronous-genai-job-queue.md",
         "image": "incidents/patterns/04-asynchronous-genai-job-queue.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/04-asynchronous-genai-job-queue.md",
+        "week": "01",
+        "questions": 6
       }
     },
     {
@@ -394,6 +414,11 @@
         "document": "incidents/patterns/05-streaming-event-enrichment.md",
         "image": "incidents/patterns/05-streaming-event-enrichment.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/05-streaming-event-enrichment.md",
+        "week": "02",
+        "questions": 6
       }
     },
     {
@@ -473,6 +498,11 @@
         "document": "incidents/patterns/06-scheduled-batch-inference.md",
         "image": "incidents/patterns/06-scheduled-batch-inference.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/06-scheduled-batch-inference.md",
+        "week": "02",
+        "questions": 6
       }
     },
     {
@@ -551,6 +581,11 @@
         "document": "incidents/patterns/07-cdc-driven-incremental-indexing.md",
         "image": "incidents/patterns/07-cdc-driven-incremental-indexing.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/07-cdc-driven-incremental-indexing.md",
+        "week": "02",
+        "questions": 6
       }
     },
     {
@@ -632,6 +667,11 @@
         "document": "incidents/patterns/08-exact-response-cache.md",
         "image": "incidents/patterns/08-exact-response-cache.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/08-exact-response-cache.md",
+        "week": "03",
+        "questions": 6
       }
     },
     {
@@ -718,6 +758,11 @@
         "document": "incidents/patterns/09-semantic-response-cache.md",
         "image": "incidents/patterns/09-semantic-response-cache.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/09-semantic-response-cache.md",
+        "week": "03",
+        "questions": 6
       }
     },
     {
@@ -786,6 +831,11 @@
         "document": "incidents/patterns/10-prompt-prefix-context-caching.md",
         "image": "incidents/patterns/10-prompt-prefix-context-caching.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/10-prompt-prefix-context-caching.md",
+        "week": "03",
+        "questions": 6
       }
     },
     {
@@ -877,6 +927,11 @@
         "document": "incidents/patterns/11-baseline-vector-rag.md",
         "image": "incidents/patterns/11-baseline-vector-rag.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/11-baseline-vector-rag.md",
+        "week": "04",
+        "questions": 6
       }
     },
     {
@@ -968,6 +1023,11 @@
         "document": "incidents/patterns/12-hybrid-rag-with-reranking.md",
         "image": "incidents/patterns/12-hybrid-rag-with-reranking.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/12-hybrid-rag-with-reranking.md",
+        "week": "04",
+        "questions": 6
       }
     },
     {
@@ -1064,6 +1124,11 @@
         "document": "incidents/patterns/13-graphrag-and-knowledge-graph.md",
         "image": "incidents/patterns/13-graphrag-and-knowledge-graph.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/13-graphrag-and-knowledge-graph.md",
+        "week": "05",
+        "questions": 6
       }
     },
     {
@@ -1155,6 +1220,11 @@
         "document": "incidents/patterns/14-multimodal-document-rag.md",
         "image": "incidents/patterns/14-multimodal-document-rag.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/14-multimodal-document-rag.md",
+        "week": "04",
+        "questions": 6
       }
     },
     {
@@ -1252,6 +1322,11 @@
         "document": "incidents/patterns/15-agentic-retrieval-with-bounded-search.md",
         "image": "incidents/patterns/15-agentic-retrieval-with-bounded-search.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/15-agentic-retrieval-with-bounded-search.md",
+        "week": "08",
+        "questions": 6
       }
     },
     {
@@ -1344,6 +1419,11 @@
         "document": "incidents/patterns/16-federated-retrieval-and-knowledge-forest.md",
         "image": "incidents/patterns/16-federated-retrieval-and-knowledge-forest.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/16-federated-retrieval-and-knowledge-forest.md",
+        "week": "05",
+        "questions": 6
       }
     },
     {
@@ -1432,6 +1512,11 @@
         "document": "incidents/patterns/17-governed-text-to-sql-and-bi.md",
         "image": "incidents/patterns/17-governed-text-to-sql-and-bi.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/17-governed-text-to-sql-and-bi.md",
+        "week": "06",
+        "questions": 6
       }
     },
     {
@@ -1519,6 +1604,11 @@
         "document": "incidents/patterns/18-long-term-memory-with-consent.md",
         "image": "incidents/patterns/18-long-term-memory-with-consent.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/18-long-term-memory-with-consent.md",
+        "week": "06",
+        "questions": 6
       }
     },
     {
@@ -1621,6 +1711,11 @@
         "document": "incidents/patterns/19-deterministic-intent-routing-and-workflow-fsm.md",
         "image": "incidents/patterns/19-deterministic-intent-routing-and-workflow-fsm.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/19-deterministic-intent-routing-and-workflow-fsm.md",
+        "week": "07",
+        "questions": 6
       }
     },
     {
@@ -1712,6 +1807,11 @@
         "document": "incidents/patterns/20-hierarchical-orchestrator-worker.md",
         "image": "incidents/patterns/20-hierarchical-orchestrator-worker.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/20-hierarchical-orchestrator-worker.md",
+        "week": "07",
+        "questions": 6
       }
     },
     {
@@ -1799,6 +1899,11 @@
         "document": "incidents/patterns/21-durable-approval-and-saga-workflow.md",
         "image": "incidents/patterns/21-durable-approval-and-saga-workflow.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/21-durable-approval-and-saga-workflow.md",
+        "week": "07",
+        "questions": 6
       }
     },
     {
@@ -1886,6 +1991,11 @@
         "document": "incidents/patterns/22-mcp-a2a-controlled-integration.md",
         "image": "incidents/patterns/22-mcp-a2a-controlled-integration.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/22-mcp-a2a-controlled-integration.md",
+        "week": "08",
+        "questions": 6
       }
     },
     {
@@ -1968,6 +2078,11 @@
         "document": "incidents/patterns/23-reflection-evaluator-and-consensus.md",
         "image": "incidents/patterns/23-reflection-evaluator-and-consensus.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/23-reflection-evaluator-and-consensus.md",
+        "week": "08",
+        "questions": 6
       }
     },
     {
@@ -2060,6 +2175,11 @@
         "document": "incidents/patterns/24-enterprise-model-gateway-with-routing-and-circuit-breaking.md",
         "image": "incidents/patterns/24-enterprise-model-gateway-with-routing-and-circuit-breaking.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/24-enterprise-model-gateway-with-routing-and-circuit-breaking.md",
+        "week": "09",
+        "questions": 6
       }
     },
     {
@@ -2154,6 +2274,11 @@
         "document": "incidents/patterns/25-multi-tenant-ai-saas-with-isolation.md",
         "image": "incidents/patterns/25-multi-tenant-ai-saas-with-isolation.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/25-multi-tenant-ai-saas-with-isolation.md",
+        "week": "09",
+        "questions": 6
       }
     },
     {
@@ -2243,6 +2368,11 @@
         "document": "incidents/patterns/26-private-network-and-zero-trust-ai-landing-zone.md",
         "image": "incidents/patterns/26-private-network-and-zero-trust-ai-landing-zone.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/26-private-network-and-zero-trust-ai-landing-zone.md",
+        "week": "09",
+        "questions": 6
       }
     },
     {
@@ -2321,6 +2451,11 @@
         "document": "incidents/patterns/27-self-hosted-gpu-inference-on-kubernetes.md",
         "image": "incidents/patterns/27-self-hosted-gpu-inference-on-kubernetes.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/27-self-hosted-gpu-inference-on-kubernetes.md",
+        "week": "10",
+        "questions": 6
       }
     },
     {
@@ -2404,6 +2539,11 @@
         "document": "incidents/patterns/28-llmops-release-and-evaluation-pipeline.md",
         "image": "incidents/patterns/28-llmops-release-and-evaluation-pipeline.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/28-llmops-release-and-evaluation-pipeline.md",
+        "week": "10",
+        "questions": 6
       }
     },
     {
@@ -2490,6 +2630,11 @@
         "document": "incidents/patterns/29-multi-region-availability-and-disaster-recovery.md",
         "image": "incidents/patterns/29-multi-region-availability-and-disaster-recovery.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/29-multi-region-availability-and-disaster-recovery.md",
+        "week": "11",
+        "questions": 6
       }
     },
     {
@@ -2582,6 +2727,11 @@
         "document": "incidents/patterns/30-audit-evidence-and-ai-trust-control-plane.md",
         "image": "incidents/patterns/30-audit-evidence-and-ai-trust-control-plane.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/30-audit-evidence-and-ai-trust-control-plane.md",
+        "week": "12",
+        "questions": 6
       }
     },
     {
@@ -2671,6 +2821,11 @@
         "document": "incidents/patterns/31-ai-knowledge-ingestion-and-data-lineage.md",
         "image": "incidents/patterns/31-ai-knowledge-ingestion-and-data-lineage.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/31-ai-knowledge-ingestion-and-data-lineage.md",
+        "week": "05",
+        "questions": 6
       }
     },
     {
@@ -2772,6 +2927,11 @@
         "document": "incidents/patterns/32-high-throughput-compound-ai-system.md",
         "image": "incidents/patterns/32-high-throughput-compound-ai-system.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/32-high-throughput-compound-ai-system.md",
+        "week": "11",
+        "questions": 6
       }
     },
     {
@@ -2849,6 +3009,11 @@
         "document": "incidents/patterns/33-real-time-multimodal-voice-ai.md",
         "image": "incidents/patterns/33-real-time-multimodal-voice-ai.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/33-real-time-multimodal-voice-ai.md",
+        "week": "11",
+        "questions": 6
       }
     },
     {
@@ -2937,6 +3102,11 @@
         "document": "incidents/patterns/34-model-fine-tuning-and-deployment.md",
         "image": "incidents/patterns/34-model-fine-tuning-and-deployment.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/34-model-fine-tuning-and-deployment.md",
+        "week": "10",
+        "questions": 6
       }
     },
     {
@@ -3047,6 +3217,11 @@
         "document": "incidents/patterns/35-polyglot-persistence-for-enterprise-ai.md",
         "image": "incidents/patterns/35-polyglot-persistence-for-enterprise-ai.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/35-polyglot-persistence-for-enterprise-ai.md",
+        "week": "06",
+        "questions": 6
       }
     },
     {
@@ -3141,6 +3316,11 @@
         "document": "incidents/patterns/36-adversarial-ai-security-and-runtime-containment.md",
         "image": "incidents/patterns/36-adversarial-ai-security-and-runtime-containment.svg",
         "count": 3
+      },
+      "learning": {
+        "topic": "learning/topics/36-adversarial-ai-security-and-runtime-containment.md",
+        "week": "12",
+        "questions": 6
       }
     }
   ],
@@ -3452,5 +3632,16 @@
     "patternScenarios": 108,
     "capstoneScenarios": 6,
     "diagrams": 37
+  },
+  "learning": {
+    "document": "learning/README.md",
+    "questionBank": "learning/MASTER-QUESTION-BANK.md",
+    "questionCatalog": "learning/question-catalog.json",
+    "weeks": 12,
+    "topicLessons": 36,
+    "questions": 331,
+    "books": 12,
+    "videoCourseEntries": 22,
+    "primaryReadings": 44
   }
 }

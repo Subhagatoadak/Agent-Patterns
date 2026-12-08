@@ -6,6 +6,8 @@ A standalone, version-controlled learning library inside Agent-Patterns. Existin
 
 ## Start here
 
+- **[Solution Architect Academy — one-stop learning center](learning/README.md)**: 12 detailed weeks, 36 topic lessons, 331 worked interview and incident Q&A, hands-on challenges, scalability/robustness, diagnostic commands and bibliography.
+
 - [Detailed incident response knowledge bank](incidents/README.md) — 114 incident scenarios, 37 blast-radius images, cloud-specific diagnostics, mitigation, alternatives and prevention tests.
 
 - [Advanced multi-cloud capstone](capstone/README.md) — enterprise federation, sequence diagrams and indexing/revocation.
